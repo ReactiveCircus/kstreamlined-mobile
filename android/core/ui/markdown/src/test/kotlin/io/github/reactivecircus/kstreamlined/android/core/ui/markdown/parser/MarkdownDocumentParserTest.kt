@@ -17,6 +17,7 @@ import io.github.reactivecircus.kstreamlined.android.core.ui.markdown.parser.Mar
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+@Suppress("StringShouldBeRawString")
 class MarkdownDocumentParserTest {
 
     @Test

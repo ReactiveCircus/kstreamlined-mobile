@@ -23,6 +23,8 @@ ktlint:
     active: false
   MixedConditionOperators:
     active: false
+  NoUnusedImports:
+    active: true
   PropertyName:
     constantNamingStyle: 'pascal_case'
 
