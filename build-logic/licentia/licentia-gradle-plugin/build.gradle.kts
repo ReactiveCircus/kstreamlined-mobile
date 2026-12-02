@@ -57,6 +57,9 @@ dependencies {
     // enable Ktlint formatting
     detektPlugins(libs.plugin.detektKtlintWrapper)
 
+    // enable lint checks for Gradle plugins
+    lintChecks(libs.androidx.lintGradle)
+
     compileOnly(libs.plugin.agp)
     compileOnly(libs.plugin.licensee)
     implementation(libs.kotlinx.serialization.json)

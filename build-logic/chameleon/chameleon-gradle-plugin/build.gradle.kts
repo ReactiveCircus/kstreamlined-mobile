@@ -67,6 +67,9 @@ dependencies {
     // enable Ktlint formatting
     detektPlugins(libs.plugin.detektKtlintWrapper)
 
+    // enable lint checks for Gradle plugins
+    lintChecks(libs.androidx.lintGradle)
+
     compileOnly(libs.plugin.kotlin)
 
     functionalTestImplementation(libs.kotlin.test.junit)

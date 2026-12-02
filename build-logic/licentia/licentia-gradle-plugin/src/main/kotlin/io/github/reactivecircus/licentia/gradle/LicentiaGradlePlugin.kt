@@ -4,7 +4,7 @@ import app.cash.licensee.LicenseeTask
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.internal.extensions.stdlib.capitalized
+import java.util.Locale
 
 public class LicentiaGradlePlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
@@ -22,7 +22,7 @@ public class LicentiaGradlePlugin : Plugin<Project> {
                 extensions.configure(ApplicationAndroidComponentsExtension::class.java) { extension ->
                     extension.onVariants { variant ->
                         val generateLicensesInfoSource = tasks.register(
-                            "generateLicensesInfoSource${variant.name.capitalized()}",
+                            "generateLicensesInfoSource${variant.name.capitalize()}",
                             GenerateLicensesInfoSource::class.java,
                         ) { task ->
                             task.group = "Licentia"
@@ -64,4 +64,8 @@ public class LicentiaGradlePlugin : Plugin<Project> {
 
     private fun getTaskDescription(variantName: String): String =
         "Generates `LicencesInfo` implementation from Licensee plugin's Json report for the $variantName variant."
+}
+
+private fun String.capitalize(): String {
+    return replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 }

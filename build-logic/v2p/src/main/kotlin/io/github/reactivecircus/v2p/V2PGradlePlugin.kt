@@ -3,7 +3,7 @@ package io.github.reactivecircus.v2p
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.internal.extensions.stdlib.capitalized
+import java.util.Locale
 
 public class V2PGradlePlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
@@ -20,7 +20,7 @@ public class V2PGradlePlugin : Plugin<Project> {
                     val kotlinSources = variant.sources.kotlin ?: return@onVariants
                     val resSources = variant.sources.res ?: return@onVariants
                     val generatePainterAccessors = tasks.register(
-                        "generateComposePainterAccessors${variant.name.capitalized()}",
+                        "generateComposePainterAccessors${variant.name.capitalize()}",
                         GeneratePainterAccessors::class.java,
                     ) {
                         it.group = "V2P"
@@ -53,4 +53,8 @@ public class V2PGradlePlugin : Plugin<Project> {
 
     private fun getTaskDescription(variantName: String): String =
         "Generates type-safe Compose `Painter` accessors from vector drawables for the $variantName variant."
+}
+
+private fun String.capitalize(): String {
+    return replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 }
