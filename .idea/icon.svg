@@ -33,22 +33,44 @@
       <stop offset="0.45" stop-color="#FF9A52"/>
       <stop offset="1" stop-color="#D63E54"/>
     </radialGradient>
-    <linearGradient id="g-unb-body" gradientUnits="userSpaceOnUse" x1="84" y1="26" x2="20" y2="128">
+    <linearGradient id="g-dino-body" gradientUnits="userSpaceOnUse" x1="138" y1="48" x2="64" y2="152">
       <stop offset="0" stop-color="#9694F2"/>
-      <stop offset="0.28" stop-color="#5C58C9"/>
-      <stop offset="0.64" stop-color="#313191"/>
-      <stop offset="1" stop-color="#1D1D61"/>
+      <stop offset="0.32" stop-color="#5C58C9"/>
+      <stop offset="0.68" stop-color="#343496"/>
+      <stop offset="1" stop-color="#202068"/>
     </linearGradient>
-    <linearGradient id="g-arm-unb" gradientUnits="userSpaceOnUse" x1="54" y1="79" x2="67" y2="70">
-      <stop offset="0" stop-color="#3838A1"/>
-      <stop offset="0.55" stop-color="#4D4AC0"/>
-      <stop offset="1" stop-color="#6B68DE"/>
+    <linearGradient id="g-dino-tail" gradientUnits="userSpaceOnUse" x1="76" y1="120" x2="44" y2="144">
+      <stop offset="0" stop-color="#343496"/>
+      <stop offset="1" stop-color="#202068"/>
     </linearGradient>
+    <linearGradient id="g-dino-arm" gradientUnits="userSpaceOnUse" x1="-2" y1="0" x2="24" y2="0">
+      <stop offset="0" stop-color="#4544B0"/>
+      <stop offset="0.55" stop-color="#5A58CA"/>
+      <stop offset="1" stop-color="#7674E8"/>
+    </linearGradient>
+    <linearGradient id="g-hp-band" gradientUnits="userSpaceOnUse" x1="122" y1="43" x2="94" y2="62">
+      <stop offset="0" stop-color="#463E96"/>
+      <stop offset="0.55" stop-color="#2E2773"/>
+      <stop offset="1" stop-color="#1E1854"/>
+    </linearGradient>
+    <linearGradient id="g-hp-hl" gradientUnits="userSpaceOnUse" x1="95" y1="54" x2="122" y2="47">
+      <stop offset="0" stop-color="#8C84EE" stop-opacity="0.78"/>
+      <stop offset="0.52" stop-color="#B9B0FF" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#FFD0A8" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="g-hp-shell" gradientUnits="userSpaceOnUse" x1="-6" y1="-10" x2="7" y2="10">
+      <stop offset="0" stop-color="#625BBF"/>
+      <stop offset="0.45" stop-color="#3D378E"/>
+      <stop offset="1" stop-color="#1E1859"/>
+    </linearGradient>
+    <clipPath id="clip-hp-near">
+      <path d="M86,34 L110,34 L110,72 L86,72 Z"/>
+    </clipPath>
     <clipPath id="clip-win-lg">
       <circle cx="62.5" cy="39.5" r="25.5"/>
     </clipPath>
     <clipPath id="clip-dino-body">
-      <path d="M24 123 C14 124 4 123 -4.5 120.2 C-7.2 119.2 -7.0 116.4 -4.2 115.0 C4.5 110.5 14.0 104.5 20.5 95.5 C24.6 88.2 27.6 79.2 30.8 71.2 C32.6 66.8 34.4 63.2 36 60 C31 48 33 31 49 28 L68 27 C79 26 85 33 85 41 C85 50 80 56 71 57 L60 58 C55 58 53 62 53 68 C53.2 74.5 56.2 80.8 60.4 88.6 C65.2 97.4 67.6 107.2 64.4 116.5 C62.0 122.8 55.2 125.5 46.5 125.5 Z"/>
+      <path d="M67 166 C65 148 68 116 78 90 C80.5 85 82 81.5 83.2 78.5 C78.5 67 81 51.5 96.5 49 L122 48.5 C134.5 48.5 140.5 55.2 140.5 64.8 C140.5 74.4 134.5 81 122.5 81.8 L111 82.4 C106.2 82.6 105.2 85.8 106.8 90.8 C110 99 116.5 108 118.5 120 C120.5 133 118 150 111 166 Z"/>
     </clipPath>
   </defs>
   <g clip-path="url(#clip-ide-round)">
@@ -74,17 +96,23 @@
       <circle cx="73.4" cy="25.4" r="0.9" fill="#B8384E" opacity="0.6"/>
       <circle cx="77.6" cy="27.8" r="0.7" fill="#B8384E" opacity="0.55"/>
     </g>
-    <g transform="translate(5.5 13.5) scale(0.90) rotate(-8 44 106)">
-      <path d="M24 123 C14 124 4 123 -4.5 120.2 C-7.2 119.2 -7.0 116.4 -4.2 115.0 C4.5 110.5 14.0 104.5 20.5 95.5 C24.6 88.2 27.6 79.2 30.8 71.2 C32.6 66.8 34.4 63.2 36 60 C31 48 33 31 49 28 L68 27 C79 26 85 33 85 41 C85 50 80 56 71 57 L60 58 C55 58 53 62 53 68 C53.2 74.5 56.2 80.8 60.4 88.6 C65.2 97.4 67.6 107.2 64.4 116.5 C62.0 122.8 55.2 125.5 46.5 125.5 Z" fill="url(#g-unb-body)"/>
+    <g transform="translate(-34.87 1.46) scale(0.77) rotate(-8 100 63)">
+      <g><path d="M94.3 61.5 C93.7 51.6 98.8 43.5 108.6 43.3 C116.6 43.1 121.6 46.6 122.9 52.6 L119.6 52.8 C118.6 49.4 114.8 47.7 109.2 47.7 C102.9 47.7 99.6 51.5 99.4 56.2 L99.4 61.5 Z" fill="url(#g-hp-band)"/><path d="M95.03 55.90 L95.31 54.61 L95.67 53.37 L96.11 52.19 L96.63 51.06 L97.22 50.00 L97.89 49.01 L98.63 48.09 L99.45 47.25 L100.34 46.48 L101.30 45.80 L102.34 45.21 L103.45 44.71 L104.63 44.31 L105.88 44.00 L107.21 43.81 L108.61 43.72 L109.77 43.72 L110.88 43.77 L111.94 43.87 L112.96 44.03 L113.93 44.23 L114.85 44.49 L115.72 44.79 L116.54 45.14 L117.31 45.53 L118.03 45.98 L118.70 46.46 L119.32 46.99 L119.90 47.56 L120.42 48.17 L120.89 48.82 L121.31 49.51 L121.69 50.25 L121.06 49.66 L120.49 49.09 L119.91 48.56 L119.32 48.09 L118.71 47.66 L118.07 47.27 L117.40 46.92 L116.71 46.60 L115.98 46.32 L115.22 46.08 L114.42 45.86 L113.57 45.68 L112.68 45.54 L111.75 45.43 L110.77 45.35 L109.73 45.32 L108.64 45.32 L107.37 45.39 L106.18 45.54 L105.06 45.78 L104.00 46.10 L102.99 46.50 L102.04 46.97 L101.14 47.51 L100.29 48.14 L99.48 48.84 L98.71 49.62 L98.00 50.48 L97.33 51.42 L96.70 52.43 L96.13 53.52 L95.60 54.68 Z" fill="url(#g-hp-hl)"/></g>
+      <path d="M74 122 C64 127.5 54 132.5 46 136.5 C43 138 43.6 142.4 47.2 143.2 C58 144.6 69 143.8 80 141.5 Z" fill="url(#g-dino-tail)"/>
+      <path d="M67 166 C65 148 68 116 78 90 C80.5 85 82 81.5 83.2 78.5 C78.5 67 81 51.5 96.5 49 L122 48.5 C134.5 48.5 140.5 55.2 140.5 64.8 C140.5 74.4 134.5 81 122.5 81.8 L111 82.4 C106.2 82.6 105.2 85.8 106.8 90.8 C110 99 116.5 108 118.5 120 C120.5 133 118 150 111 166 Z" fill="url(#g-dino-body)"/>
       <g clip-path="url(#clip-dino-body)">
-        <ellipse cx="50" cy="34" rx="9" ry="3.6" transform="rotate(-6 50 34)" fill="#FFFFFF" opacity="0.16"/>
-        <path d="M58 28.6 L68.4 27.9 C78.6 27.2 84.4 33 84.6 41" fill="none" stroke="#FFBE8C" stroke-opacity="0.94" stroke-width="2.0" stroke-linecap="round"/>
+        <path d="M64 166 C74 142 82 114 85 94 C87 82 88 71 90 61 C88 53 91 49 97 47 L56 42 L54 170 L106 170 Z" fill="#25267A" fill-opacity="0.24"/>
+        <path d="M101 89 C104 83.5 109 82.2 119 81.8 L131 81.2 L130 84.2 C119 84.6 110 85.6 105 90.8 Z" fill="#212270" fill-opacity="0.40"/>
+        <path d="M108 49.4 L122 49.2 C133.2 49.2 139.6 55.2 139.8 64.8" fill="none" stroke="#FFBE8C" stroke-opacity="0.94" stroke-width="2.3" stroke-linecap="round"/>
       </g>
-      <path d="M53.7 70.7 C57.8 70.8 61.9 71.9 64.9 74.0 C66.3 75.0 65.7 77.6 63.7 78.0 C61.2 78.4 57.9 77.3 55.2 76.5 Q54.2 73.5 53.7 70.7 Z" fill="url(#g-arm-unb)"/>
-      <path d="M55.0 71.3 C58.3 71.4 61.7 72.4 64.3 74.3" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1.0" stroke-linecap="round"/>
-      <path d="M63.0 38.6 H71.4 A4.2 4.2 0 0 1 63.0 38.6 Z" fill="#0A0A26"/>
-      <path d="M62.2 38.6 H72.2" stroke="#0A0A26" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M72.5 51.6 Q77.5 52.4 82.0 49.4" fill="none" stroke="#0A0A26" stroke-opacity="0.58" stroke-width="1.08" stroke-linecap="round"/>
+      <g transform="translate(98 100) rotate(14)">
+        <path d="M-2 -5.2 C8.36 -5.6 17.16 -4.6 22 -1.8 C24.6 0.8 23.4 5.8 19.8 6.2 C14.3 6.6 5.5 5.4 -2 4.4 Z" fill="url(#g-dino-arm)"/>
+        <path d="M2 4.8 C7.7 5.6 15.4 6.5 19.8 6.1 C23.2 5.7 24.4 1.0 22 -1.6" fill="none" stroke="#1E1F6B" stroke-opacity="0.52" stroke-width="1.65" stroke-linecap="round"/>
+      </g>
+      <path d="M115.84 61.5 H125.66 A4.91 4.91 0 0 1 115.84 61.5 Z" fill="#0A0A26"/>
+      <path d="M114.9 61.5 H126.6" stroke="#0A0A26" stroke-width="1.52" stroke-linecap="round"/>
+      <path d="M126.0 75.5 Q131.5 76.5 136.5 73.5" fill="none" stroke="#0A0A26" stroke-opacity="0.64" stroke-width="1.26" stroke-linecap="round"/>
+      <g><path d="M94.3 61.5 C93.7 51.6 98.8 43.5 108.6 43.3 C116.6 43.1 121.6 46.6 122.9 52.6 L119.6 52.8 C118.6 49.4 114.8 47.7 109.2 47.7 C102.9 47.7 99.6 51.5 99.4 56.2 L99.4 61.5 Z" fill="url(#g-hp-band)" clip-path="url(#clip-hp-near)"/><path d="M95.03 55.90 L95.31 54.61 L95.67 53.37 L96.11 52.19 L96.63 51.06 L97.22 50.00 L97.89 49.01 L98.63 48.09 L99.45 47.25 L100.34 46.48 L101.30 45.80 L102.34 45.21 L103.45 44.71 L104.63 44.31 L105.88 44.00 L107.21 43.81 L108.61 43.72 L109.77 43.72 L110.88 43.77 L111.94 43.87 L112.96 44.03 L113.93 44.23 L114.85 44.49 L115.72 44.79 L116.54 45.14 L117.31 45.53 L118.03 45.98 L118.70 46.46 L119.32 46.99 L119.90 47.56 L120.42 48.17 L120.89 48.82 L121.31 49.51 L121.69 50.25 L121.06 49.66 L120.49 49.09 L119.91 48.56 L119.32 48.09 L118.71 47.66 L118.07 47.27 L117.40 46.92 L116.71 46.60 L115.98 46.32 L115.22 46.08 L114.42 45.86 L113.57 45.68 L112.68 45.54 L111.75 45.43 L110.77 45.35 L109.73 45.32 L108.64 45.32 L107.37 45.39 L106.18 45.54 L105.06 45.78 L104.00 46.10 L102.99 46.50 L102.04 46.97 L101.14 47.51 L100.29 48.14 L99.48 48.84 L98.71 49.62 L98.00 50.48 L97.33 51.42 L96.70 52.43 L96.13 53.52 L95.60 54.68 Z" fill="url(#g-hp-hl)" clip-path="url(#clip-hp-near)"/><g transform="translate(97 64.5) rotate(-5)"><ellipse cx="2.0" cy="0.5" rx="9.1" ry="11.8" fill="#14103B"/><ellipse cx="0" cy="0" rx="8.1" ry="10.8" fill="url(#g-hp-shell)"/><path d="M-4.6 -7.6 C-1.2 -10.5 3.6 -9.6 5.8 -5.4" fill="none" stroke="#9B94F2" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/><rect x="-2.0" y="-5.0" width="4.0" height="10.0" rx="2.0" fill="#FF5E6C"/></g></g>
     </g>
   </g>
 </svg>
