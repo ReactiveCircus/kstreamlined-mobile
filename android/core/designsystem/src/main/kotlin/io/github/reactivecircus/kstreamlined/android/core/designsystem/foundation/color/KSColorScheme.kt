@@ -30,6 +30,7 @@ public class KSColorScheme internal constructor(
     public val border: Color,
     public val borderMuted: Color,
     public val borderInverse: Color,
+    public val errorInverse: Color,
     public val brandGradient: List<Color>,
     public val brandMeshGradient: List<Color>,
     public val isDark: Boolean,
@@ -61,6 +62,7 @@ private object Palette {
 
     val Red40 = Color(0xFF_C63D49)
     val Red50 = Color(0xFF_E44855)
+    val Red60 = Color(0xFF_FF5E6C)
     val Red90 = Color(0xFF_FFDDDC)
     val Red95 = Color(0xFF_FFEEED)
 
@@ -123,6 +125,7 @@ internal val LightColorScheme = KSColorScheme(
     border = Palette.Magenta80,
     borderMuted = Palette.Magenta70,
     borderInverse = Palette.Neutral60,
+    errorInverse = Palette.Red60,
     brandGradient = BrandGradient,
     brandMeshGradient = SurfaceBlogMeshLight,
     isDark = false,
@@ -153,6 +156,7 @@ internal val DarkColorScheme = KSColorScheme(
     border = Palette.Neutral15,
     borderMuted = Palette.Neutral15,
     borderInverse = Palette.Magenta70,
+    errorInverse = Palette.Red50,
     brandGradient = BrandGradient,
     brandMeshGradient = SurfaceBlogMeshDark,
     isDark = true,

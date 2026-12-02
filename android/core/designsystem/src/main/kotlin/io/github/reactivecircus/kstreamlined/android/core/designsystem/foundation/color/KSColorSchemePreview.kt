@@ -90,6 +90,16 @@ private fun PreviewKSColorScheme_border() {
 
 @Composable
 @PreviewKStreamlined
+private fun PreviewKSColorScheme_error() {
+    Column {
+        with(KSTheme.colorScheme) {
+            Swatch("errorInverse", errorInverse)
+        }
+    }
+}
+
+@Composable
+@PreviewKStreamlined
 private fun PreviewKSColorScheme_brandGradient() {
     Box(
         modifier = Modifier
