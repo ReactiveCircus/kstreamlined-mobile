@@ -1,45 +1,25 @@
 package io.github.reactivecircus.kstreamlined.android.core.ui.pattern
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Text
-import io.github.reactivecircus.kstreamlined.android.core.designsystem.foundation.KSTheme
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.preview.PreviewKStreamlined
+import io.github.reactivecircus.kstreamlined.android.core.ui.pattern.internal.IllustratedMessage
 
 @Composable
 public fun ItemNotFoundUi(
     modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
 ) {
-    Column(
-        modifier = modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        AsyncImage(
-            R.drawable.ic_kodee_broken_hearted,
-            contentDescription = null,
-            modifier = Modifier.size(160.dp),
-        )
-        Spacer(modifier = Modifier.height(36.dp))
-        Text(
-            text = stringResource(id = R.string.content_not_found_message),
-            style = KSTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 24.dp),
-            textAlign = TextAlign.Center,
-        )
-    }
+    IllustratedMessage(
+        illustrationResId = R.drawable.ill_item_not_found,
+        title = stringResource(id = R.string.content_not_found_title),
+        message = stringResource(id = R.string.content_not_found_message),
+        contentPadding = contentPadding,
+        modifier = modifier,
+    )
 }
 
 @Composable

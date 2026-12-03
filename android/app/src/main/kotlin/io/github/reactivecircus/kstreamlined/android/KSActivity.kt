@@ -1,5 +1,7 @@
 package io.github.reactivecircus.kstreamlined.android
 
+import android.app.UiModeManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -52,7 +54,10 @@ class KSActivity : ComponentActivity() {
         setContent {
             var theme by rememberSaveable { mutableStateOf(AppSettings.Theme.System) }
             LaunchedEffect(Unit) {
-                appGraph.settingsDataSource.appSettings.collect { theme = it.theme }
+                appGraph.settingsDataSource.appSettings.collect { settings ->
+                    theme = settings.theme
+                    syncApplicationNightMode(settings.theme)
+                }
             }
 
             val isDarkTheme = theme.isDarkEffectively
@@ -108,5 +113,17 @@ private fun ComponentActivity.SystemBarAppearanceEffect(isDarkTheme: Boolean) {
             isAppearanceLightStatusBars = !isDarkTheme
             isAppearanceLightNavigationBars = !isDarkTheme
         }
+    }
+}
+
+private fun ComponentActivity.syncApplicationNightMode(theme: AppSettings.Theme) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val uiModeManager = getSystemService(UiModeManager::class.java)
+        val nightMode = when (theme) {
+            AppSettings.Theme.System -> UiModeManager.MODE_NIGHT_AUTO
+            AppSettings.Theme.Light -> UiModeManager.MODE_NIGHT_NO
+            AppSettings.Theme.Dark -> UiModeManager.MODE_NIGHT_YES
+        }
+        uiModeManager.setApplicationNightMode(nightMode)
     }
 }

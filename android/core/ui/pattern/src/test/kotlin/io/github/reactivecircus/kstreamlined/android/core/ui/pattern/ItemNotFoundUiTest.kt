@@ -11,8 +11,8 @@ class ItemNotFoundUiTest {
     val snapshotTester = SnapshotTester()
 
     @Test
-    fun snapshot_ItemNotFoundUi() {
-        snapshotTester.snapshot {
+    fun snapshot_ItemNotFoundUi(landscape: Boolean) {
+        snapshotTester.snapshot(landscape = landscape) {
             ItemNotFoundUi()
         }
     }
