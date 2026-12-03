@@ -1,5 +1,6 @@
 package io.github.reactivecircus.kstreamlined.gradle
 
+import io.github.reactivecircus.kstreamlined.gradle.internal.configureOutgoingVariantArtifactCoordinates
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
@@ -11,6 +12,8 @@ internal class KStreamlinedBuildPlugin : Plugin<Project> {
             "kstreamlined",
             KStreamlinedExtensionImpl::class.java,
         ) as KStreamlinedExtensionImpl
+
+        target.configureOutgoingVariantArtifactCoordinates()
 
         target.afterEvaluate {
             extension.validate()
