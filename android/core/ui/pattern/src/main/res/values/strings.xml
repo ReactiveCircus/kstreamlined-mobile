@@ -4,7 +4,7 @@
     <string name="empty_state_message">Nothing to see here.</string>
     <string name="error_title">Minor meltdown</string>
     <string name="error_message">Something went wrong. Please try again.</string>
-    <string name="content_not_found_title">Off the radar</string>
+    <string name="content_not_found_title">Lost in the mist</string>
     <string name="content_not_found_message">Content no longer available.</string>
     <string name="retry">Retry</string>
     <string name="transient_error_message">Something went wrong.</string>
