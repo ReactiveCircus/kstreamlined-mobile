@@ -5,6 +5,92 @@
     android:height="200dp"
     android:viewportWidth="220"
     android:viewportHeight="200">
+    <!-- Soft Distant Ridge (Behind Volcano) -->
+    <path android:pathData="M96 165 C114 153 132 150 154 153.5 C174 157 192 153.5 208 164.5 L206 171 L96 171 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="152"
+                android:startY="149"
+                android:endX="152"
+                android:endY="170">
+                <item android:offset="0" android:color="#FFD6BCE3" />
+                <item android:offset="0.7" android:color="#FFE0CEF0" />
+                <item android:offset="1" android:color="#00E7DBFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Sculpted Shared Ground Mound & Rim Highlight -->
+    <path android:pathData="M16 170 C34 159 68 158 108 160 C148 162 182 159 208 168.5 C196 178.5 158 184 114 184 C66 184 28 179 16 170 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="112"
+                android:startY="158"
+                android:endX="112"
+                android:endY="184">
+                <item android:offset="0" android:color="#FFC3B4EE" />
+                <item android:offset="0.4" android:color="#FFD3C7F6" />
+                <item android:offset="0.82" android:color="#A6E1D6FC" />
+                <item android:offset="1" android:color="#00E7DBFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M24 166.5 C46 159.5 78 159 112 160.8 C148 162.5 178 160.2 202 166.5"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.35">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="24"
+                android:startY="162"
+                android:endX="202"
+                android:endY="162">
+                <item android:offset="0" android:color="#00FFFFFF" />
+                <item android:offset="0.25" android:color="#99F6F0FF" />
+                <item android:offset="0.72" android:color="#7AE8C5D4" />
+                <item android:offset="1" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft Radial-Fade Contact Shadows -->
+    <group
+        android:pivotX="70"
+        android:pivotY="167.6"
+        android:scaleY="0.14">
+        <path android:pathData="M36,167.6 A34,34.3 0 1,0 104,167.6 A34,34.3 0 1,0 36,167.6 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="70"
+                    android:centerY="167.6"
+                    android:gradientRadius="34">
+                    <item android:offset="0" android:color="#2B2D216E" />
+                    <item android:offset="0.65" android:color="#122D216E" />
+                    <item android:offset="1" android:color="#002D216E" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <group
+        android:pivotX="164"
+        android:pivotY="167.2"
+        android:scaleY="0.13">
+        <path android:pathData="M122,167.2 A42,40 0 1,0 206,167.2 A42,40 0 1,0 122,167.2 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="164"
+                    android:centerY="167.2"
+                    android:gradientRadius="42">
+                    <item android:offset="0" android:color="#36321D4A" />
+                    <item android:offset="0.68" android:color="#14321D4A" />
+                    <item android:offset="1" android:color="#00321D4A" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
     <path android:pathData="M118,108 A46,46 0 1,0 210,108 A46,46 0 1,0 118,108 Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -18,61 +104,6 @@
             </gradient>
         </aapt:attr>
     </path>
-    <!-- E1: Warm Molten Floor Bounce & Per-Object Contact Shadows -->
-    <group
-        android:pivotX="152"
-        android:pivotY="168"
-        android:scaleY="0.15">
-        <path android:pathData="M76,168 A76,70 0 1,0 228,168 A76,70 0 1,0 76,168 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:type="radial"
-                    android:centerX="152"
-                    android:centerY="168"
-                    android:gradientRadius="76">
-                    <item android:offset="0" android:color="#2EFF8C5A" />
-                    <item android:offset="0.48" android:color="#1AB89BF2" />
-                    <item android:offset="1" android:color="#00E7DBFF" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
-    <group
-        android:pivotX="70"
-        android:pivotY="167.5"
-        android:scaleY="0.16">
-        <path android:pathData="M35,167.5 A35,31.25 0 1,0 105,167.5 A35,31.25 0 1,0 35,167.5 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:type="radial"
-                    android:centerX="70"
-                    android:centerY="167.5"
-                    android:gradientRadius="36">
-                    <item android:offset="0" android:color="#47251D66" />
-                    <item android:offset="0.65" android:color="#1C251D66" />
-                    <item android:offset="1" android:color="#00251D66" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
-    <group
-        android:pivotX="164"
-        android:pivotY="167.2"
-        android:scaleY="0.14">
-        <path android:pathData="M120,167.2 A44,40 0 1,0 208,167.2 A44,40 0 1,0 120,167.2 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:type="radial"
-                    android:centerX="164"
-                    android:centerY="167"
-                    android:gradientRadius="46">
-                    <item android:offset="0" android:color="#4D321E4A" />
-                    <item android:offset="0.68" android:color="#1C321E4A" />
-                    <item android:offset="1" android:color="#00321E4A" />
-                </gradient>
-            </aapt:attr>
-        </path>
-    </group>
     <!-- Seamless Geometric Smoke Plume -->
     <path android:pathData="M158.5 107.5 C154 98 154.5 87 161 79.5 C159.2 73 163.2 66.5 169.5 65.5 C170.8 59.5 175.8 55.2 181.5 55.5 C184.5 49 192.5 46.5 198.5 50.5 C204.2 54.2 205.2 62 200.8 67.2 C197.8 70.8 192.6 71.8 188.2 70.2 C186.2 75.2 181.2 78.2 175.8 77.8 C176.8 83.2 173.8 89 168.8 91.5 C170.5 96.8 169.8 102.8 168.2 107.5 Z">
         <aapt:attr name="android:fillColor">
@@ -157,13 +188,6 @@
         android:fillAlpha="0.24"
         android:fillColor="#FF14103B"
         android:pathData="M154 108 L159 108 C154 130 146 150 134 167 L124 166 C137 151 147 130 154 108 Z" />
-    <!-- Small Pebbles -->
-    <path
-        android:fillColor="#FF5E3D6B"
-        android:pathData="M122 165 L127 162 L131 166 L124 167 Z" />
-    <path
-        android:fillColor="#FF78517D"
-        android:pathData="M198 166 L203 163 L208 166.5 L201 167.5 Z" />
     <!-- Glowing Caldera Rim & Lava Streams -->
     <path
         android:fillColor="#FFFF7849"
@@ -206,6 +230,19 @@
     <path
         android:fillColor="#FFFF7849"
         android:pathData="M158.4,150 A1.6,1.6 0 1,0 161.6,150 A1.6,1.6 0 1,0 158.4,150 Z" />
+    <!-- Refined Rounded Volcanic Corner Stones -->
+    <path
+        android:fillColor="#FF583A69"
+        android:pathData="M119.5 167.2 C119.8 164.2 123.5 162.8 126.8 164.2 C128.5 164.9 129.6 166.2 129.4 167.4 C126.5 168.1 122.2 168.1 119.5 167.2 Z" />
+    <path
+        android:pathData="M122.2 164.4 C123.8 163.5 126.0 163.8 127.4 164.8"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FF966F9E"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+    <path
+        android:fillColor="#FF734F7D"
+        android:pathData="M197.5 167.4 C198.2 164.8 201.6 163.8 204.5 165.0 C206.0 165.6 206.8 166.7 206.4 167.6 C203.8 168.2 200.0 168.2 197.5 167.4 Z" />
     <!-- K-Rex (p5) -->
     <group
         android:translateX="-22"

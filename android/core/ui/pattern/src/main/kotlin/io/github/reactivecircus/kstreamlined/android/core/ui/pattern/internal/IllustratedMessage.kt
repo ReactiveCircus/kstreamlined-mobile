@@ -1,6 +1,7 @@
 package io.github.reactivecircus.kstreamlined.android.core.ui.pattern.internal
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,9 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Text
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.foundation.KSTheme
 
@@ -45,8 +46,8 @@ internal fun IllustratedMessage(
             horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AsyncImage(
-                model = illustrationResId,
+            Image(
+                painter = painterResource(id = illustrationResId),
                 contentDescription = null,
                 modifier = Modifier.size(HorizontalIllustrationSize),
             )
@@ -76,8 +77,8 @@ internal fun IllustratedMessage(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            AsyncImage(
-                model = illustrationResId,
+            Image(
+                painter = painterResource(id = illustrationResId),
                 contentDescription = null,
                 modifier = Modifier.size(VerticalIllustrationSize),
             )

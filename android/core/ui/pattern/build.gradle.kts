@@ -9,7 +9,6 @@ kstreamlined {
             implementation(libs.androidx.compose.foundation)
             implementation(libs.androidx.compose.ui.tooling)
             implementation(libs.androidx.tracing)
-            implementation(libs.coil.compose)
         }
     }
 }

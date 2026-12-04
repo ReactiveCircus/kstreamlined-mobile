@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.reactivecircus.kstreamlined.android.core.designsystem.foundation.KSTheme
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.preview.PreviewKStreamlined
 import io.github.reactivecircus.kstreamlined.android.core.ui.pattern.internal.IllustratedMessage
 
@@ -14,7 +15,11 @@ public fun ItemNotFoundUi(
     contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
 ) {
     IllustratedMessage(
-        illustrationResId = R.drawable.ill_item_not_found,
+        illustrationResId = if (KSTheme.colorScheme.isDark) {
+            R.drawable.ill_item_not_found_dark
+        } else {
+            R.drawable.ill_item_not_found_light
+        },
         title = stringResource(id = R.string.content_not_found_title),
         message = stringResource(id = R.string.content_not_found_message),
         contentPadding = contentPadding,
