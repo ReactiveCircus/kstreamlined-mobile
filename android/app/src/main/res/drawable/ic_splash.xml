@@ -6,7 +6,23 @@
     android:viewportWidth="288"
     android:viewportHeight="288">
 
-  <!-- Distant Mini-Volcano (Lighter Unbothered Palette + Warm Foothill & Soft Bluff, Zero Clip r <= 92dp) -->
+  <!-- Distant Mini-Volcano (Cohesive Two-Layer Lavender Ridges, Zero Clip r <= 92dp) -->
+  <!-- Distant Soft Lilac-Mauve Ridge (Behind Volcano) -->
+  <path android:pathData="M116 204 C134 191 150 187 166 190 C180 193 196 192 212 203 L210 208 L116 208 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:type="linear"
+          android:startX="168"
+          android:startY="186"
+          android:endX="168"
+          android:endY="206">
+        <item android:offset="0" android:color="#FFD1B2DA"/>
+        <item android:offset="0.72" android:color="#FFDEC8EA"/>
+        <item android:offset="1" android:color="#00E7DBFF"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+
   <!-- Warm Caldera Glow -->
   <path android:pathData="M158,154 A26,26 0 1,0 210,154 A26,26 0 1,0 158,154 Z">
     <aapt:attr name="android:fillColor">
@@ -117,41 +133,25 @@
       android:strokeWidth="1.4"
       android:strokeLineCap="round"/>
 
-  <!-- Warm Coral-Rose Foothill + Soft Pastel Foreground Bluff (Mirrors Dark's Layered Horizon) -->
-  <path android:pathData="M126 205 C144 194 158 190 174 194 C190 198 202 192 212 204 Z">
+  <!-- Foreground Lavender Hill (Cleanly Occludes Volcano Base, Dissolves into #E7DBFF) -->
+  <path android:pathData="M77 206.5 C98 197.5 128 197 162 199.5 C184 201 200 203.5 211 207 C196 214 168 216 144 216 C116 216 90 213 77 206.5 Z">
     <aapt:attr name="android:fillColor">
       <gradient
           android:type="linear"
-          android:startX="126"
-          android:startY="198"
-          android:endX="212"
-          android:endY="198">
-        <item android:offset="0" android:color="#00F2A07B"/>
-        <item android:offset="0.28" android:color="#B8EC8972"/>
-        <item android:offset="0.76" android:color="#A3D46C7C"/>
-        <item android:offset="1" android:color="#00C45C7E"/>
-      </gradient>
-    </aapt:attr>
-  </path>
-  <path android:pathData="M74 209 C94 198 130 196 168 199 C189 201 204 204 214 209 C190 214 102 214 74 209 Z">
-    <aapt:attr name="android:fillColor">
-      <gradient
-          android:type="linear"
-          android:startX="74"
-          android:startY="208"
-          android:endX="214"
-          android:endY="208">
-        <item android:offset="0" android:color="#00C7B8F2"/>
-        <item android:offset="0.20" android:color="#DBB6A4E8"/>
-        <item android:offset="0.80" android:color="#CCA18CD9"/>
-        <item android:offset="1" android:color="#00A18CD9"/>
+          android:startX="144"
+          android:startY="197"
+          android:endX="144"
+          android:endY="216">
+        <item android:offset="0" android:color="#FFB9A6E8"/>
+        <item android:offset="0.52" android:color="#FFD1C2F5"/>
+        <item android:offset="1" android:color="#00E7DBFF"/>
       </gradient>
     </aapt:attr>
   </path>
   <path
-      android:pathData="M88,205.8 A25,3.6 0 1,0 138,205.8 A25,3.6 0 1,0 88,205.8 Z"
-      android:fillColor="#FF2A1F66"
-      android:fillAlpha="0.20"/>
+      android:pathData="M88,205.8 A25,3.5 0 1,0 138,205.8 A25,3.5 0 1,0 88,205.8 Z"
+      android:fillColor="#FF322673"
+      android:fillAlpha="0.22"/>
 
   <!-- K-Rex (Pose p4 · Sky-Watcher) -->
   <group
