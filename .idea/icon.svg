@@ -1,125 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72">
   <defs>
-    <clipPath id="clip-ide-round">
-      <rect x="18" y="18" width="72" height="72" rx="16.2" ry="16.2"/>
-    </clipPath>
-    <linearGradient id="g-unb-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="108">
+    <linearGradient id="ic-idea-bg" x1="0" x2="0" y1="0" y2="108" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#171044"/>
-      <stop offset="1" stop-color="#08061E"/>
+      <stop offset="1" stop-color="#08061e"/>
     </linearGradient>
-    <radialGradient id="g-unb-glow-bottom" gradientUnits="userSpaceOnUse" cx="78" cy="94" r="54">
-      <stop offset="0" stop-color="#C711E1" stop-opacity="0.34"/>
-      <stop offset="0.44" stop-color="#7B1099" stop-opacity="0.18"/>
-      <stop offset="0.78" stop-color="#4A30C2" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="#08061E" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g-unb-win" gradientUnits="userSpaceOnUse" cx="66" cy="36" r="31">
-      <stop offset="0" stop-color="#30237A"/>
-      <stop offset="0.75" stop-color="#1A1250"/>
-      <stop offset="1" stop-color="#140D42"/>
-    </radialGradient>
-    <radialGradient id="g-unb-glow" gradientUnits="userSpaceOnUse" cx="75" cy="27" r="35">
-      <stop offset="0" stop-color="#FF9A55" stop-opacity="0.62"/>
-      <stop offset="0.45" stop-color="#E2446A" stop-opacity="0.24"/>
-      <stop offset="1" stop-color="#C711E1" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="g-unb-trail" gradientUnits="userSpaceOnUse" x1="75" y1="27" x2="98" y2="2">
-      <stop offset="0" stop-color="#FFB066" stop-opacity="0.95"/>
-      <stop offset="0.5" stop-color="#EE4D74" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#C711E1" stop-opacity="0"/>
+    <linearGradient id="ic-idea-trail" x1="75" x2="98" y1="27" y2="2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb066" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#ee4d74" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c711e1" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="g-unb-rock" gradientUnits="userSpaceOnUse" cx="73.5" cy="24.5" r="8">
-      <stop offset="0" stop-color="#FFE8B0"/>
-      <stop offset="0.45" stop-color="#FF9A52"/>
-      <stop offset="1" stop-color="#D63E54"/>
-    </radialGradient>
-    <linearGradient id="g-dino-body" gradientUnits="userSpaceOnUse" x1="138" y1="48" x2="64" y2="152">
-      <stop offset="0" stop-color="#9694F2"/>
-      <stop offset="0.32" stop-color="#5C58C9"/>
-      <stop offset="0.68" stop-color="#343496"/>
+    <linearGradient id="ic-idea-dino-body" x1="138" x2="64" y1="48" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9694f2"/>
+      <stop offset=".32" stop-color="#5c58c9"/>
+      <stop offset=".68" stop-color="#343496"/>
       <stop offset="1" stop-color="#202068"/>
     </linearGradient>
-    <linearGradient id="g-dino-tail" gradientUnits="userSpaceOnUse" x1="76" y1="120" x2="44" y2="144">
+    <linearGradient id="ic-idea-dino-tail" x1="76" x2="44" y1="120" y2="144" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#343496"/>
       <stop offset="1" stop-color="#202068"/>
     </linearGradient>
-    <linearGradient id="g-dino-arm" gradientUnits="userSpaceOnUse" x1="-2" y1="0" x2="24" y2="0">
-      <stop offset="0" stop-color="#4544B0"/>
-      <stop offset="0.55" stop-color="#5A58CA"/>
-      <stop offset="1" stop-color="#7674E8"/>
+    <linearGradient id="ic-idea-dino-arm" x1="-2" x2="24" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4544b0"/>
+      <stop offset=".55" stop-color="#5a58ca"/>
+      <stop offset="1" stop-color="#7674e8"/>
     </linearGradient>
-    <linearGradient id="g-hp-band" gradientUnits="userSpaceOnUse" x1="122" y1="43" x2="94" y2="62">
-      <stop offset="0" stop-color="#463E96"/>
-      <stop offset="0.55" stop-color="#2E2773"/>
-      <stop offset="1" stop-color="#1E1854"/>
+    <linearGradient id="ic-idea-hp-band" x1="122" x2="94" y1="43" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#463e96"/>
+      <stop offset=".55" stop-color="#2e2773"/>
+      <stop offset="1" stop-color="#1e1854"/>
     </linearGradient>
-    <linearGradient id="g-hp-hl" gradientUnits="userSpaceOnUse" x1="95" y1="54" x2="122" y2="47">
-      <stop offset="0" stop-color="#8C84EE" stop-opacity="0.78"/>
-      <stop offset="0.52" stop-color="#B9B0FF" stop-opacity="0.88"/>
-      <stop offset="1" stop-color="#FFD0A8" stop-opacity="0.92"/>
+    <linearGradient id="ic-idea-hp-hl" x1="95" x2="122" y1="54" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8c84ee" stop-opacity=".78"/>
+      <stop offset=".52" stop-color="#b9b0ff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#ffd0a8" stop-opacity=".92"/>
     </linearGradient>
-    <linearGradient id="g-hp-shell" gradientUnits="userSpaceOnUse" x1="-6" y1="-10" x2="7" y2="10">
-      <stop offset="0" stop-color="#625BBF"/>
-      <stop offset="0.45" stop-color="#3D378E"/>
-      <stop offset="1" stop-color="#1E1859"/>
+    <linearGradient id="ic-idea-hp-shell" x1="-6" x2="7" y1="-10" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#625bbf"/>
+      <stop offset=".45" stop-color="#3d378e"/>
+      <stop offset="1" stop-color="#1e1859"/>
     </linearGradient>
-    <clipPath id="clip-hp-near">
-      <path d="M86,34 L110,34 L110,72 L86,72 Z"/>
+    <radialGradient id="ic-idea-glow-bottom" cx="78" cy="94" r="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c711e1" stop-opacity=".34"/>
+      <stop offset=".44" stop-color="#7b1099" stop-opacity=".18"/>
+      <stop offset=".78" stop-color="#4a30c2" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#08061e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ic-idea-win" cx="66" cy="36" r="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#30237a"/>
+      <stop offset=".75" stop-color="#1a1250"/>
+      <stop offset="1" stop-color="#140d42"/>
+    </radialGradient>
+    <radialGradient id="ic-idea-glow" cx="75" cy="27" r="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9a55" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#e2446a" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#c711e1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ic-idea-rock" cx="73.5" cy="24.5" r="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe8b0"/>
+      <stop offset=".45" stop-color="#ff9a52"/>
+      <stop offset="1" stop-color="#d63e54"/>
+    </radialGradient>
+    <clipPath id="ic-idea-clip-round">
+      <rect width="72" height="72" x="18" y="18" rx="16" ry="16"/>
     </clipPath>
-    <clipPath id="clip-win-lg">
+    <clipPath id="ic-idea-win-clip">
       <circle cx="62.5" cy="39.5" r="25.5"/>
     </clipPath>
-    <clipPath id="clip-dino-body">
-      <path d="M67 166 C65 148 68 116 78 90 C80.5 85 82 81.5 83.2 78.5 C78.5 67 81 51.5 96.5 49 L122 48.5 C134.5 48.5 140.5 55.2 140.5 64.8 C140.5 74.4 134.5 81 122.5 81.8 L111 82.4 C106.2 82.6 105.2 85.8 106.8 90.8 C110 99 116.5 108 118.5 120 C120.5 133 118 150 111 166 Z"/>
+    <clipPath id="ic-idea-dino-body-clip">
+      <path d="M67 166c-2-18 1-50 11-76 2.5-5 4-8.5 5.2-11.5C78.5 67 81 51.5 96.5 49l25.5-.5c12.5 0 18.5 6.7 18.5 16.3s-6 16.2-18 17l-11.5.6c-4.8.2-5.8 3.4-4.2 8.4 3.2 8.2 9.7 17.2 11.7 29.2 2 13-.5 30-7.5 46Z"/>
+    </clipPath>
+    <clipPath id="ic-idea-hp-near-clip">
+      <path d="M86 34h24v38H86Z"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#clip-ide-round)">
-    <rect width="108" height="108" fill="url(#g-unb-bg)"/>
-    <rect width="108" height="108" fill="url(#g-unb-glow-bottom)"/>
-    <circle cx="62.5" cy="39.5" r="27.9" fill="#221A5C"/>
-    <circle cx="62.5" cy="39.5" r="25.5" fill="url(#g-unb-win)"/>
-    <g clip-path="url(#clip-win-lg)">
-      <g fill="#DCD2FF">
-        <circle cx="49.5" cy="28" r="0.72" opacity="0.82"/>
-        <circle cx="57.5" cy="21" r="0.58" opacity="0.62"/>
-        <circle cx="82.5" cy="44" r="0.65" opacity="0.72"/>
-        <circle cx="79" cy="55" r="0.52" opacity="0.52"/>
-        <circle cx="85" cy="34" r="0.48" opacity="0.62"/>
-      </g>
+  <g clip-path="url(#ic-idea-clip-round)">
+    <rect width="108" height="108" fill="url(#ic-idea-bg)"/>
+    <rect width="108" height="108" fill="url(#ic-idea-glow-bottom)"/>
+    <circle cx="62.5" cy="39.5" r="27.9" fill="#221a5c"/>
+    <circle cx="62.5" cy="39.5" r="25.5" fill="url(#ic-idea-win)"/>
+    <g clip-path="url(#ic-idea-win-clip)">
+      <circle cx="49.5" cy="28" r=".72" fill="#dcd2ff" fill-opacity=".82"/>
+      <circle cx="57.5" cy="21" r=".58" fill="#dcd2ff" fill-opacity=".62"/>
+      <circle cx="82.5" cy="44" r=".65" fill="#dcd2ff" fill-opacity=".72"/>
+      <circle cx="79" cy="55" r=".52" fill="#dcd2ff" fill-opacity=".52"/>
+      <circle cx="85" cy="34" r=".48" fill="#dcd2ff" fill-opacity=".62"/>
       <g transform="translate(-2.8 1.8)">
-        <path d="M73 22.6 C80 15.6 87 9.4 96 3 C91.6 10.6 86.6 18.4 80.4 28.2 Z" fill="url(#g-unb-trail)"/>
+        <path fill="url(#ic-idea-trail)" d="M73 22.6c7-7 14-13.2 23-19.6-4.4 7.6-9.4 15.4-15.6 25.2Z"/>
       </g>
     </g>
     <g transform="translate(-2.8 1.8)">
-      <circle cx="75" cy="27" r="35" fill="url(#g-unb-glow)"/>
-      <path d="M71.6 23.2 C74.2 20.6 78.8 21 80.4 24.2 C81.9 27.4 79.7 30.9 76 31 C72.4 31.2 70 28.2 70.5 25.6 C70.7 24.5 71 23.8 71.6 23.2 Z" fill="url(#g-unb-rock)"/>
-      <circle cx="73.4" cy="25.4" r="0.9" fill="#B8384E" opacity="0.6"/>
-      <circle cx="77.6" cy="27.8" r="0.7" fill="#B8384E" opacity="0.55"/>
+      <circle cx="75" cy="27" r="35" fill="url(#ic-idea-glow)"/>
+      <path fill="url(#ic-idea-rock)" d="M71.6 23.2c2.6-2.6 7.2-2.2 8.8 1 1.5 3.2-.7 6.7-4.4 6.8-3.6.2-6-2.8-5.5-5.4.2-1.1.5-1.8 1.1-2.4"/>
+      <circle cx="73.4" cy="25.4" r=".9" fill="#b8384e" fill-opacity=".6"/>
+      <circle cx="77.6" cy="27.8" r=".7" fill="#b8384e" fill-opacity=".55"/>
     </g>
-    <g transform="translate(-34.87 1.46) scale(0.77) rotate(-8 100 63)">
-      <g><path d="M94.3 61.5 C93.7 51.6 98.8 43.5 108.6 43.3 C116.6 43.1 121.6 46.6 122.9 52.6 L119.6 52.8 C118.6 49.4 114.8 47.7 109.2 47.7 C102.9 47.7 99.6 51.5 99.4 56.2 L99.4 61.5 Z" fill="url(#g-hp-band)"/><path d="M95.03 55.90 L95.31 54.61 L95.67 53.37 L96.11 52.19 L96.63 51.06 L97.22 50.00 L97.89 49.01 L98.63 48.09 L99.45 47.25 L100.34 46.48 L101.30 45.80 L102.34 45.21 L103.45 44.71 L104.63 44.31 L105.88 44.00 L107.21 43.81 L108.61 43.72 L109.77 43.72 L110.88 43.77 L111.94 43.87 L112.96 44.03 L113.93 44.23 L114.85 44.49 L115.72 44.79 L116.54 45.14 L117.31 45.53 L118.03 45.98 L118.70 46.46 L119.32 46.99 L119.90 47.56 L120.42 48.17 L120.89 48.82 L121.31 49.51 L121.69 50.25 L121.06 49.66 L120.49 49.09 L119.91 48.56 L119.32 48.09 L118.71 47.66 L118.07 47.27 L117.40 46.92 L116.71 46.60 L115.98 46.32 L115.22 46.08 L114.42 45.86 L113.57 45.68 L112.68 45.54 L111.75 45.43 L110.77 45.35 L109.73 45.32 L108.64 45.32 L107.37 45.39 L106.18 45.54 L105.06 45.78 L104.00 46.10 L102.99 46.50 L102.04 46.97 L101.14 47.51 L100.29 48.14 L99.48 48.84 L98.71 49.62 L98.00 50.48 L97.33 51.42 L96.70 52.43 L96.13 53.52 L95.60 54.68 Z" fill="url(#g-hp-hl)"/></g>
-      <path d="M74 122 C64 127.5 54 132.5 46 136.5 C43 138 43.6 142.4 47.2 143.2 C58 144.6 69 143.8 80 141.5 Z" fill="url(#g-dino-tail)"/>
-      <path d="M67 166 C65 148 68 116 78 90 C80.5 85 82 81.5 83.2 78.5 C78.5 67 81 51.5 96.5 49 L122 48.5 C134.5 48.5 140.5 55.2 140.5 64.8 C140.5 74.4 134.5 81 122.5 81.8 L111 82.4 C106.2 82.6 105.2 85.8 106.8 90.8 C110 99 116.5 108 118.5 120 C120.5 133 118 150 111 166 Z" fill="url(#g-dino-body)"/>
-      <g clip-path="url(#clip-dino-body)">
-        <path d="M64 166 C74 142 82 114 85 94 C87 82 88 71 90 61 C88 53 91 49 97 47 L56 42 L54 170 L106 170 Z" fill="#25267A" fill-opacity="0.24"/>
-        <path d="M101 89 C104 83.5 109 82.2 119 81.8 L131 81.2 L130 84.2 C119 84.6 110 85.6 105 90.8 Z" fill="#212270" fill-opacity="0.40"/>
-        <path d="M108 49.4 L122 49.2 C133.2 49.2 139.6 55.2 139.8 64.8" fill="none" stroke="#FFBE8C" stroke-opacity="0.94" stroke-width="2.3" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(98 100) rotate(14)">
-        <path d="M-2 -5.2 C8.36 -5.6 17.16 -4.6 22 -1.8 C24.6 0.8 23.4 5.8 19.8 6.2 C14.3 6.6 5.5 5.4 -2 4.4 Z" fill="url(#g-dino-arm)"/>
-        <path d="M2 4.8 C7.7 5.6 15.4 6.5 19.8 6.1 C23.2 5.7 24.4 1.0 22 -1.6" fill="none" stroke="#1E1F6B" stroke-opacity="0.52" stroke-width="1.65" stroke-linecap="round"/>
-      </g>
-      <path d="M115.84 61.5 H125.66 A4.91 4.91 0 0 1 115.84 61.5 Z" fill="#0A0A26"/>
-      <path d="M114.9 61.5 H126.6" stroke="#0A0A26" stroke-width="1.52" stroke-linecap="round"/>
-      <path d="M126.0 75.5 Q131.5 76.5 136.5 73.5" fill="none" stroke="#0A0A26" stroke-opacity="0.64" stroke-width="1.26" stroke-linecap="round"/>
-      <g>
-        <path d="M94.3 61.5 C93.7 51.6 98.8 43.5 108.6 43.3 C116.6 43.1 121.6 46.6 122.9 52.6 L119.6 52.8 C118.6 49.4 114.8 47.7 109.2 47.7 C102.9 47.7 99.6 51.5 99.4 56.2 L99.4 61.5 Z" fill="url(#g-hp-band)" clip-path="url(#clip-hp-near)"/>
-        <path d="M95.03 55.90 L95.31 54.61 L95.67 53.37 L96.11 52.19 L96.63 51.06 L97.22 50.00 L97.89 49.01 L98.63 48.09 L99.45 47.25 L100.34 46.48 L101.30 45.80 L102.34 45.21 L103.45 44.71 L104.63 44.31 L105.88 44.00 L107.21 43.81 L108.61 43.72 L109.77 43.72 L110.88 43.77 L111.94 43.87 L112.96 44.03 L113.93 44.23 L114.85 44.49 L115.72 44.79 L116.54 45.14 L117.31 45.53 L118.03 45.98 L118.70 46.46 L119.32 46.99 L119.90 47.56 L120.42 48.17 L120.89 48.82 L121.31 49.51 L121.69 50.25 L121.06 49.66 L120.49 49.09 L119.91 48.56 L119.32 48.09 L118.71 47.66 L118.07 47.27 L117.40 46.92 L116.71 46.60 L115.98 46.32 L115.22 46.08 L114.42 45.86 L113.57 45.68 L112.68 45.54 L111.75 45.43 L110.77 45.35 L109.73 45.32 L108.64 45.32 L107.37 45.39 L106.18 45.54 L105.06 45.78 L104.00 46.10 L102.99 46.50 L102.04 46.97 L101.14 47.51 L100.29 48.14 L99.48 48.84 L98.71 49.62 L98.00 50.48 L97.33 51.42 L96.70 52.43 L96.13 53.52 L95.60 54.68 Z" fill="url(#g-hp-hl)" clip-path="url(#clip-hp-near)"/>
-        <g transform="translate(97 64.5) rotate(-5)">
-          <ellipse cx="2.0" cy="0.5" rx="9.1" ry="11.8" fill="#14103B"/>
-          <ellipse cx="0" cy="0" rx="8.1" ry="10.8" fill="url(#g-hp-shell)"/>
-          <path d="M-4.6 -7.6 C-1.2 -10.5 3.6 -9.6 5.8 -5.4" fill="none" stroke="#9B94F2" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
-          <rect x="-2.0" y="-5.0" width="4.0" height="10.0" rx="2.0" fill="#FF5E6C"/>
+    <g transform="matrix(.77 0 0 .77 -34.87 1.46)">
+      <g transform="rotate(-8 100 63)">
+        <path fill="url(#ic-idea-hp-band)" d="M94.3 61.5c-.6-9.9 4.5-18 14.3-18.2 8-.2 13 3.3 14.3 9.3l-3.3.2c-1-3.4-4.8-5.1-10.4-5.1-6.3 0-9.6 3.8-9.8 8.5v5.3Z"/>
+        <path fill="url(#ic-idea-hp-hl)" d="M95.03 55.9c1.08-6.89 6.41-12.24 13.58-12.18 5.13-.21 10.83 1.48 13.08 6.53-3.32-3.87-8.11-5.11-13.05-4.93-6.76-.09-11.4 4.54-13.61 10.58"/>
+        <path fill="url(#ic-idea-dino-tail)" d="M74 122c-10 5.5-20 10.5-28 14.5-3 1.5-2.4 5.9 1.2 6.7 10.8 1.4 21.8.6 32.8-1.7Z"/>
+        <path fill="url(#ic-idea-dino-body)" d="M67 166c-2-18 1-50 11-76 2.5-5 4-8.5 5.2-11.5C78.5 67 81 51.5 96.5 49l25.5-.5c12.5 0 18.5 6.7 18.5 16.3s-6 16.2-18 17l-11.5.6c-4.8.2-5.8 3.4-4.2 8.4 3.2 8.2 9.7 17.2 11.7 29.2 2 13-.5 30-7.5 46Z"/>
+        <g clip-path="url(#ic-idea-dino-body-clip)">
+          <path fill="#25267a" fill-opacity=".24" d="M64 166c10-24 18-52 21-72 2-12 3-23 5-33-2-8 1-12 7-14l-41-5-2 128h52Z"/>
+          <path fill="#212270" fill-opacity=".4" d="M101 89c3-5.5 8-6.8 18-7.2l12-.6-1 3c-11 .4-20 1.4-25 6.6Z"/>
+          <path fill="none" stroke="#ffbe8c" stroke-linecap="round" stroke-opacity=".94" stroke-width="2.3" d="m108 49.4 14-.2c11.2 0 17.6 6 17.8 15.6"/>
+        </g>
+        <g transform="rotate(14 -358.217 449.073)">
+          <path fill="url(#ic-idea-dino-arm)" d="M-2-5.2c10.36-.4 19.16.6 24 3.4 2.6 2.6 1.4 7.6-2.2 8-5.5.4-14.3-.8-21.8-1.8Z"/>
+          <path fill="none" stroke="#1e1f6b" stroke-linecap="round" stroke-opacity=".52" stroke-width="1.65" d="M2 4.8c5.7.8 13.4 1.7 17.8 1.3 3.4-.4 4.6-5.1 2.2-7.7"/>
+        </g>
+        <path fill="#0a0a26" d="M115.84 61.5h9.82a4.91 4.91 0 0 1-9.82 0"/>
+        <path stroke="#0a0a26" stroke-linecap="round" stroke-width="1.52" d="M114.9 61.5h11.7"/>
+        <path fill="none" stroke="#0a0a26" stroke-linecap="round" stroke-opacity=".64" stroke-width="1.26" d="M126 75.5q5.5 1 10.5-2"/>
+        <g clip-path="url(#ic-idea-hp-near-clip)">
+          <path fill="url(#ic-idea-hp-band)" d="M94.3 61.5c-.6-9.9 4.5-18 14.3-18.2 8-.2 13 3.3 14.3 9.3l-3.3.2c-1-3.4-4.8-5.1-10.4-5.1-6.3 0-9.6 3.8-9.8 8.5v5.3Z"/>
+          <path fill="url(#ic-idea-hp-hl)" d="M95.03 55.9c1.08-6.89 6.41-12.24 13.58-12.18 5.13-.21 10.83 1.48 13.08 6.53-3.32-3.87-8.11-5.11-13.05-4.93-6.76-.09-11.4 4.54-13.61 10.58"/>
+        </g>
+        <g transform="rotate(-5 787.146 -1078.583)">
+          <ellipse cx="2" cy=".5" fill="#14103b" rx="9.1" ry="11.8"/>
+          <ellipse fill="url(#ic-idea-hp-shell)" rx="8.1" ry="10.8"/>
+          <path fill="none" stroke="#9b94f2" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.3" d="M-4.6-7.6c3.4-2.9 8.2-2 10.4 2.2"/>
+          <path fill="#ff5e6c" d="M0-5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2"/>
         </g>
       </g>
     </g>
