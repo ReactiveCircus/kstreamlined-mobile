@@ -77,7 +77,7 @@ interface AppGraph : PresenterGraph, NetworkProviders {
     ): ImageLoader = trace("CoilImageLoader") {
         return ImageLoader.Builder(context)
             .components {
-                add(OkHttpNetworkFetcherFactory({ okHttpCallFactory.value }))
+                add(OkHttpNetworkFetcherFactory(callFactory = { okHttpCallFactory.value }))
             }
             .crossfade(enable = true)
             // only enable hardware bitmaps on API 28+. See: https://github.com/coil-kt/coil/issues/159
