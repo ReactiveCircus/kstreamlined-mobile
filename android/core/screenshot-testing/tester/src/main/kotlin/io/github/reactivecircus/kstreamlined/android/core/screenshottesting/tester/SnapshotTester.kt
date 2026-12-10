@@ -6,6 +6,8 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import app.cash.paparazzi.DeviceConfig.Companion.PIXEL_6
 import app.cash.paparazzi.TestName
 import com.android.ide.common.rendering.api.SessionParams
+import com.android.resources.NightMode
+import com.android.resources.ScreenOrientation
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Surface
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.foundation.KSTheme
 import io.github.reactivecircus.kstreamlined.android.core.screenshottesting.paparazzi.PaparazziBridge
@@ -41,9 +43,21 @@ public class SnapshotTester(
     public fun snapshot(
         addSurface: Boolean = true,
         themeVariant: ThemeVariant = ThemeVariant.Light,
+        landscape: Boolean = false,
         content: @Composable () -> Unit,
     ) {
-        runPaparazzi(testName = description.toTestName()) {
+        runPaparazzi(
+            testName = description.toTestName(),
+            nightMode = when (themeVariant) {
+                ThemeVariant.Light -> NightMode.NOTNIGHT
+                ThemeVariant.Dark -> NightMode.NIGHT
+            },
+            screenOrientation = if (landscape) {
+                ScreenOrientation.LANDSCAPE
+            } else {
+                ScreenOrientation.PORTRAIT
+            },
+        ) {
             CompositionLocalProvider(LocalInspectionMode provides true) {
                 KSTheme(darkTheme = themeVariant == ThemeVariant.Dark) {
                     if (addSurface) {

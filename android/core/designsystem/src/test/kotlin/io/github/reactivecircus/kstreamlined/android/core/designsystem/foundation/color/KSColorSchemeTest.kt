@@ -102,6 +102,17 @@ class KSColorSchemeTest {
     }
 
     @Test
+    fun snapshot_error() {
+        snapshotTester.snapshot {
+            Column {
+                with(KSTheme.colorScheme) {
+                    Swatch("errorInverse", errorInverse)
+                }
+            }
+        }
+    }
+
+    @Test
     fun snapshot_brandGradient() {
         snapshotTester.snapshot(addSurface = false) {
             Box(

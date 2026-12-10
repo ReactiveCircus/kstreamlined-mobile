@@ -17,15 +17,12 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -183,10 +180,13 @@ internal fun SavedForLaterScreen(
                         )
                     } else {
                         EmptyUi(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
-                                .padding(calculateListContentPadding()),
+                            contentPadding = PaddingValues(
+                                start = 24.dp,
+                                top = 16.dp,
+                                end = 24.dp,
+                                bottom = NavigationIslandClearance +
+                                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+                            ),
                         )
                     }
                 }
@@ -196,6 +196,8 @@ internal fun SavedForLaterScreen(
 }
 
 private const val SharedTransitionOrigin = "SavedForLater"
+
+private val NavigationIslandClearance = 80.dp
 
 private val ListCacheWindow = LazyLayoutCacheWindow(ahead = 300.dp, behind = 300.dp)
 

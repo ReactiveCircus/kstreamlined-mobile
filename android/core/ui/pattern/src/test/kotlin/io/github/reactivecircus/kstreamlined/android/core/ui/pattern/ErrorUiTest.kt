@@ -11,8 +11,8 @@ class ErrorUiTest {
     val snapshotTester = SnapshotTester()
 
     @Test
-    fun snapshot_ErrorUi() {
-        snapshotTester.snapshot {
+    fun snapshot_ErrorUi(landscape: Boolean) {
+        snapshotTester.snapshot(landscape = landscape) {
             ErrorUi(onRetry = {})
         }
     }

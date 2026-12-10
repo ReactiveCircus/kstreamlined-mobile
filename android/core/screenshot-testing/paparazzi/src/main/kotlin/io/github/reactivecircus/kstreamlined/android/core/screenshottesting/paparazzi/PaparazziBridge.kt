@@ -10,6 +10,8 @@ import app.cash.paparazzi.SnapshotVerifier
 import app.cash.paparazzi.TestName
 import app.cash.paparazzi.detectEnvironment
 import com.android.ide.common.rendering.api.SessionParams
+import com.android.resources.NightMode
+import com.android.resources.ScreenOrientation
 import java.util.Date
 
 /**
@@ -30,8 +32,22 @@ public abstract class PaparazziBridge(
 
     protected fun runPaparazzi(
         testName: TestName,
+        nightMode: NightMode = deviceConfig.nightMode,
+        screenOrientation: ScreenOrientation = deviceConfig.orientation,
         content: @Composable () -> Unit,
     ) {
+        val effectiveDeviceConfig = deviceConfig.let { config ->
+            val oriented = if (screenOrientation != config.orientation) {
+                config.copy(
+                    screenWidth = config.screenHeight,
+                    screenHeight = config.screenWidth,
+                    orientation = screenOrientation,
+                )
+            } else {
+                config
+            }
+            oriented.copy(nightMode = nightMode)
+        }
         sdk = PaparazziSdk(
             environment = detectEnvironment().let {
                 if (compileSdkVersion != null) {
@@ -40,7 +56,7 @@ public abstract class PaparazziBridge(
                     it
                 }
             },
-            deviceConfig = deviceConfig,
+            deviceConfig = effectiveDeviceConfig,
             theme = theme,
             renderingMode = renderingMode,
             appCompatEnabled = false,

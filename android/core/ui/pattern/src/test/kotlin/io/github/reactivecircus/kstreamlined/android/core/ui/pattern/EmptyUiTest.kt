@@ -11,8 +11,8 @@ class EmptyUiTest {
     val snapshotTester = SnapshotTester()
 
     @Test
-    fun snapshot_EmptyUi() {
-        snapshotTester.snapshot {
+    fun snapshot_EmptyUi(landscape: Boolean) {
+        snapshotTester.snapshot(landscape = landscape) {
             EmptyUi()
         }
     }

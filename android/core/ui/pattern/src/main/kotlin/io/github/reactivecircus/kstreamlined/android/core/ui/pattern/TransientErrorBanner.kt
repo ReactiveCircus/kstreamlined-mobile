@@ -1,6 +1,11 @@
 package io.github.reactivecircus.kstreamlined.android.core.ui.pattern
 
-import androidx.compose.foundation.Image
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -16,10 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Icon
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Surface
 import io.github.reactivecircus.kstreamlined.android.core.designsystem.component.Text
@@ -42,17 +47,13 @@ public fun TransientErrorBanner(
         Row(
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painterResource(R.drawable.ic_kodee_broken_hearted),
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(start = 16.dp)
-                    .size(24.dp),
+            PulsingErrorDot(
+                modifier = Modifier.padding(start = 16.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = stringResource(id = R.string.transient_error_message),
-                style = KSTheme.typography.bodySmall,
+                style = KSTheme.typography.labelMedium,
             )
             DismissButton(
                 onClick = onDismiss,
@@ -61,6 +62,47 @@ public fun TransientErrorBanner(
         }
     }
 }
+
+@Composable
+private fun PulsingErrorDot(
+    modifier: Modifier = Modifier,
+) {
+    val dotColor = KSTheme.colorScheme.errorInverse
+    val infiniteTransition = rememberInfiniteTransition(label = "ErrorDotPulse")
+    val pulseProgress = infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(
+                durationMillis = PulseDurationMillis,
+                easing = EaseInOutSine,
+            ),
+        ),
+        label = "PulseProgress",
+    )
+
+    Canvas(modifier = modifier.size(MaxHaloSize)) {
+        val progress = pulseProgress.value
+        val haloRadius = lerp(MinHaloSize.toPx(), MaxHaloSize.toPx(), progress) / 2f
+        val haloAlpha = lerp(MaxHaloAlpha, MinHaloAlpha, progress)
+        drawCircle(
+            color = dotColor,
+            radius = haloRadius,
+            alpha = haloAlpha,
+        )
+        drawCircle(
+            color = dotColor,
+            radius = CoreDotSize.toPx() / 2f,
+        )
+    }
+}
+
+private val CoreDotSize = 8.dp
+private val MinHaloSize = 8.dp
+private val MaxHaloSize = 20.dp
+private const val MaxHaloAlpha = 0.75f
+private const val MinHaloAlpha = 0.0f
+private const val PulseDurationMillis = 1200
 
 @Composable
 private fun DismissButton(

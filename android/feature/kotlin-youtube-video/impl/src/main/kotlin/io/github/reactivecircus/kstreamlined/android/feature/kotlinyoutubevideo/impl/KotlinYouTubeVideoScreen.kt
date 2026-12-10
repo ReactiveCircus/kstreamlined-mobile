@@ -225,12 +225,7 @@ internal fun KotlinYouTubeVideoScreen(
             }
 
             is KotlinYouTubeVideoUiState.NotFound -> {
-                ItemNotFoundUi(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(24.dp),
-                )
+                ItemNotFoundUi()
             }
 
             is KotlinYouTubeVideoUiState.Content -> {
