@@ -16,5 +16,16 @@
                 'androidx{/,}**',
             ],
         },
+        {
+            matchManagers: ['gradle'],
+            matchDatasources: ['maven'],
+            matchPackageNames: [
+                '/\\.gradle\\.plugin$/',
+                '!/^androidx\\./',
+                '!/^com\\.android\\./',
+                '!/^com\\.google\\./',
+            ],
+            registryUrls: ['https://plugins.gradle.org/m2/'],
+        },
     ],
 }
