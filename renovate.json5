@@ -27,5 +27,11 @@
             ],
             registryUrls: ['https://plugins.gradle.org/m2/'],
         },
+        {
+            matchPackageNames: [
+                'org.jetbrains.kotlinx:kotlinx-datetime',
+            ],
+            allowedVersions: '!/-compat$/',
+        },
     ],
 }
