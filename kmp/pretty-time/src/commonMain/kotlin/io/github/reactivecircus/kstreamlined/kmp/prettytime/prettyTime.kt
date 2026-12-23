@@ -51,7 +51,7 @@ public fun Instant.timeAgo(): String {
 @Suppress("MagicNumber")
 context(timeZone: TimeZone)
 public fun Instant.toFormattedTime(): String {
-    return toLocalDateTime(timeZone).let { localDateTime ->
+    return toLocalDateTime().let { localDateTime ->
         buildString {
             append(localDateTime.day)
             append(" ")
