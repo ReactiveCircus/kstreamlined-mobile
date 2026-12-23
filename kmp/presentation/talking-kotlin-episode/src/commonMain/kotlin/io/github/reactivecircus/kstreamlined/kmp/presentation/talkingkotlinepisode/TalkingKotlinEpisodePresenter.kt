@@ -21,12 +21,13 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 @AssistedInject
 public class TalkingKotlinEpisodePresenter(
     @Assisted private val id: String,
     private val feedDataSource: FeedDataSource,
-    private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    private val timeZone: TimeZone = TimeZoneContext.System.currentTimeZone(),
     moleculeContext: MoleculeContext,
 ) : Presenter<TalkingKotlinEpisodeUiEvent, TalkingKotlinEpisodeUiState>(moleculeContext) {
     @Composable
