@@ -20,13 +20,14 @@ import io.github.reactivecircus.kstreamlined.kmp.remote.ContentService
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlin.coroutines.cancellation.CancellationException
 
 @AssistedInject
 public class TldrSummaryPresenter(
     @Assisted private val id: String,
     private val contentService: ContentService,
-    private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    private val timeZone: TimeZone = TimeZoneContext.System.currentTimeZone(),
     moleculeContext: MoleculeContext,
 ) : Presenter<TldrSummaryUiEvent, TldrSummaryUiState>(moleculeContext) {
     @Composable
