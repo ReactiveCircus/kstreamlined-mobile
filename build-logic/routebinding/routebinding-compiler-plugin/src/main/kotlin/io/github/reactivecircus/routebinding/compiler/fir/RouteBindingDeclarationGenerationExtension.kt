@@ -1,9 +1,8 @@
 package io.github.reactivecircus.routebinding.compiler.fir
 
-import dev.zacsweers.metro.compiler.MetroOptions
-import dev.zacsweers.metro.compiler.api.fir.MetroContributionHintExtension
+import dev.zacsweers.metro.compiler.api.ContributionHint
+import dev.zacsweers.metro.compiler.api.fir.FirContributionHintProvider
 import dev.zacsweers.metro.compiler.api.fir.MetroFirDeclarationGenerationExtension
-import dev.zacsweers.metro.compiler.compat.CompatContext
 import io.github.reactivecircus.routebinding.compiler.ClassIds
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.declaredFunctions
@@ -44,7 +43,7 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 
 internal class RouteBindingDeclarationGenerationExtension(
     session: FirSession,
-) : MetroFirDeclarationGenerationExtension(session), MetroContributionHintExtension {
+) : MetroFirDeclarationGenerationExtension(session), FirContributionHintProvider {
     private val hasRouteBindingAnnotation = LookupPredicate.BuilderContext.annotated(
         ClassIds.RouteBinding.Annotation.asSingleFqName(),
     )
@@ -65,9 +64,9 @@ internal class RouteBindingDeclarationGenerationExtension(
         register(hasRouteBindingAnnotation)
     }
 
-    override fun getContributionHints(): List<MetroContributionHintExtension.ContributionHint> {
+    override fun getContributionHints(): List<ContributionHint> {
         return navEntryInstallerClassIds.map { classId ->
-            MetroContributionHintExtension.ContributionHint(
+            ContributionHint(
                 contributingClassId = classId,
                 scope = ClassIds.Metro.AppScope,
             )
@@ -193,13 +192,5 @@ internal class RouteBindingDeclarationGenerationExtension(
                     enumEntryName = Name.identifier("HIDDEN")
                 }.toQualifiedPropertyAccessExpression(session)
         }
-    }
-
-    internal class Factory : MetroFirDeclarationGenerationExtension.Factory {
-        override fun create(
-            session: FirSession,
-            options: MetroOptions,
-            compatContext: CompatContext,
-        ): MetroFirDeclarationGenerationExtension = RouteBindingDeclarationGenerationExtension(session)
     }
 }

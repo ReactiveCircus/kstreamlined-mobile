@@ -80,8 +80,7 @@ public fun Modifier.marqueeWithFadedEdges(
         },
     )
 
-@JvmInline
-public value class FadedEdgeMode private constructor(private val value: Int) {
+public inline value class FadedEdgeMode private constructor(private val value: Int) {
     override fun toString(): String = when (this) {
         Both -> "Both"
         Start -> "Start"

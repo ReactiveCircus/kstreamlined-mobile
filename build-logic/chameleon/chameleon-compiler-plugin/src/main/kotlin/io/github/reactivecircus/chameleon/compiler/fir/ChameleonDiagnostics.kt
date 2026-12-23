@@ -4,22 +4,21 @@ package io.github.reactivecircus.chameleon.compiler.fir
 
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMap
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.DEFAULT
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.NAME_IDENTIFIER
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.DEFAULT
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.NAME_IDENTIFIER
 import org.jetbrains.kotlin.diagnostics.error1
 import org.jetbrains.kotlin.diagnostics.error2
 import org.jetbrains.kotlin.diagnostics.error3
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
 import org.jetbrains.kotlin.diagnostics.rendering.CommonRenderers
-import org.jetbrains.kotlin.psi.KtElement
 
 internal object ChameleonDiagnostics : KtDiagnosticsContainer() {
-    val INVALID_CHAMELEON_CLASS_TARGET by error1<KtElement, String>(NAME_IDENTIFIER)
-    val CHAMELEON_CLASS_CONSTRUCTOR_PARAMETERS_NOT_ALLOWED by error1<KtElement, String>(DEFAULT)
-    val SUSPEND_TEST_FUNCTION_NOT_ALLOWED by error1<KtElement, String>(NAME_IDENTIFIER)
-    val GENERIC_TEST_FUNCTION_NOT_ALLOWED by error1<KtElement, String>(NAME_IDENTIFIER)
-    val UNSUPPORTED_TEST_PARAMETER_TYPE by error3<KtElement, String, String, String>(DEFAULT)
-    val DEFAULT_TEST_PARAMETER_VALUE_NOT_ALLOWED by error2<KtElement, String, String>(DEFAULT)
+    val INVALID_CHAMELEON_CLASS_TARGET by error1<String>(NAME_IDENTIFIER)
+    val CHAMELEON_CLASS_CONSTRUCTOR_PARAMETERS_NOT_ALLOWED by error1<String>(DEFAULT)
+    val SUSPEND_TEST_FUNCTION_NOT_ALLOWED by error1<String>(NAME_IDENTIFIER)
+    val GENERIC_TEST_FUNCTION_NOT_ALLOWED by error1<String>(NAME_IDENTIFIER)
+    val UNSUPPORTED_TEST_PARAMETER_TYPE by error3<String, String, String>(DEFAULT)
+    val DEFAULT_TEST_PARAMETER_VALUE_NOT_ALLOWED by error2<String, String>(DEFAULT)
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return ChameleonErrors
