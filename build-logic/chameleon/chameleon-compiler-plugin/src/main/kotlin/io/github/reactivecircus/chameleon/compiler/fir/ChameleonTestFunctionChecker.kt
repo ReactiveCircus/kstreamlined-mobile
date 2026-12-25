@@ -25,10 +25,11 @@ import org.jetbrains.kotlin.fir.types.toRegularClassSymbol
 internal object ChameleonTestFunctionChecker : FirNamedFunctionChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirNamedFunction) {
+        if (declaration.annotations.isEmpty()) return
         val session = context.session
+        if (!declaration.hasTestAnnotation(session)) return
         val containingClass = declaration.getContainingClass() ?: return
         if (!containingClass.hasAnnotation(ClassIds.Chameleon.Annotation, session)) return
-        if (!declaration.hasTestAnnotation(session)) return
 
         val functionName = declaration.nameOrSpecialName.asString()
 

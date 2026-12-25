@@ -19,6 +19,7 @@ import org.jetbrains.kotlin.name.ClassId
 internal class ChameleonSymbols private constructor(
     val chameleonAnnotation: IrClassSymbol,
     val snapshotFunction: IrSimpleFunctionSymbol,
+    val snapshotThemeParamIndex: Int,
     val themeVariantEnum: IrClassSymbol,
     val themeVariantEntries: List<IrEnumEntry>,
     val testAnnotations: Set<IrClassSymbol>,
@@ -31,7 +32,8 @@ internal class ChameleonSymbols private constructor(
             snapshotFunctionId: CallableId,
             themeVariantEnumId: ClassId,
         ): ChameleonSymbols? {
-            val chameleonAnnotation = pluginContext.finderForBuiltins().findClass(chameleonAnnotationId)
+            val finder = pluginContext.finderForBuiltins()
+            val chameleonAnnotation = finder.findClass(chameleonAnnotationId)
             if (chameleonAnnotation == null) {
                 messageCollector.report(
                     CompilerMessageSeverity.ERROR,
@@ -40,7 +42,7 @@ internal class ChameleonSymbols private constructor(
                 return null
             }
 
-            val snapshotFunction = pluginContext.finderForBuiltins().findFunctions(snapshotFunctionId).singleOrNull()
+            val snapshotFunction = finder.findFunctions(snapshotFunctionId).singleOrNull()
             if (snapshotFunction == null) {
                 messageCollector.report(
                     CompilerMessageSeverity.ERROR,
@@ -49,7 +51,7 @@ internal class ChameleonSymbols private constructor(
                 return null
             }
 
-            val themeVariantEnum = pluginContext.finderForBuiltins().findClass(themeVariantEnumId)
+            val themeVariantEnum = finder.findClass(themeVariantEnumId)
             if (themeVariantEnum == null) {
                 messageCollector.report(
                     CompilerMessageSeverity.ERROR,
@@ -64,7 +66,10 @@ internal class ChameleonSymbols private constructor(
                 )
                 return null
             }
-            if (snapshotFunction.owner.parameters.none { it.type.getClass()?.classId == themeVariantEnumId }) {
+            val snapshotThemeParam = snapshotFunction.owner.parameters.firstOrNull {
+                it.type.getClass()?.classId == themeVariantEnumId
+            }
+            if (snapshotThemeParam == null) {
                 messageCollector.report(
                     CompilerMessageSeverity.ERROR,
                     "Theme variant enum <$themeVariantEnumId> is not a parameter of snapshot function <$snapshotFunctionId>.",
@@ -80,9 +85,8 @@ internal class ChameleonSymbols private constructor(
                 return null
             }
             val testAnnotations = buildSet {
-                pluginContext.finderForBuiltins().findClass(ClassIds.JUnit.Test)?.let(::add)
-                pluginContext.finderForBuiltins().findClass(ClassIds.KotlinTest.Test)?.let(::add)
-                when (val symbol = pluginContext.finderForBuiltins().findClassifier(ClassIds.KotlinTest.Test)) {
+                finder.findClass(ClassIds.JUnit.Test)?.let(::add)
+                when (val symbol = finder.findClassifier(ClassIds.KotlinTest.Test)) {
                     is IrClassSymbol -> add(symbol)
                     is IrTypeAliasSymbol -> symbol.owner.expandedType.getClass()?.symbol?.let(::add)
                     else -> Unit
@@ -91,6 +95,7 @@ internal class ChameleonSymbols private constructor(
             return ChameleonSymbols(
                 chameleonAnnotation = chameleonAnnotation,
                 snapshotFunction = snapshotFunction,
+                snapshotThemeParamIndex = snapshotThemeParam.indexInParameters,
                 themeVariantEnum = themeVariantEnum,
                 themeVariantEntries = themeVariantEntries,
                 testAnnotations = testAnnotations,

@@ -21,12 +21,10 @@ internal class ChameleonIrGenerationExtension(
             snapshotFunctionId,
             themeVariantEnumId,
         ) ?: return
-        moduleFragment.transform(
-            ChameleonClassTransformer(
-                pluginContext,
-                chameleonSymbols,
-            ),
-            null,
-        )
+        if (chameleonSymbols.testAnnotations.isEmpty()) return
+        ChameleonClassTransformer(
+            pluginContext,
+            chameleonSymbols,
+        ).transform(moduleFragment)
     }
 }
