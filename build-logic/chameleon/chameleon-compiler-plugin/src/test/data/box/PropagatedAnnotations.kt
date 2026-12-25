@@ -41,7 +41,7 @@ fun box(): String {
         .filter { Modifier.isPublic(it.modifiers) && it.isAnnotationPresent(Test::class.java) }
         .sortedBy { it.name }
 
-    if (testMethods.map { it.name } != listOf("snapshot_Component_Dark", "snapshot_Component_Light")) {
+    if (testMethods.map { it.name } != listOf("snapshot_Component{Dark}", "snapshot_Component{Light}")) {
         return "Unexpected methods: ${testMethods.map { it.name }}"
     }
 

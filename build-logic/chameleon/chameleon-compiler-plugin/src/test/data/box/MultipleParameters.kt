@@ -43,8 +43,8 @@ fun box(): String {
         .filter { Modifier.isPublic(it.modifiers) && it.isAnnotationPresent(Test::class.java) }
         .sortedBy { it.name }
 
-    val implicitMethods = testMethods.filter { it.name.startsWith("snapshot_Implicit_") }
-    val explicitMethods = testMethods.filter { it.name.startsWith("snapshot_ExplicitDark_") }
+    val implicitMethods = testMethods.filter { it.name.startsWith("snapshot_Implicit{") }
+    val explicitMethods = testMethods.filter { it.name.startsWith("snapshot_ExplicitDark{") }
 
     if (implicitMethods.size != 8) {
         return "Expected 8 implicit methods, got ${implicitMethods.map { it.name }}"

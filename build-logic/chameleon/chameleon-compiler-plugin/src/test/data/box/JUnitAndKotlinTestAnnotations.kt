@@ -37,10 +37,10 @@ fun box(): String {
         .map { it.name }
         .sorted()
 
-    if (junitMethods != listOf("snapshot_JUnit_Dark", "snapshot_JUnit_Light")) {
+    if (junitMethods != listOf("snapshot_JUnit{Dark}", "snapshot_JUnit{Light}")) {
         return "Unexpected JUnit methods: $junitMethods"
     }
-    if (kotlinTestMethods != listOf("snapshot_KotlinTest_Dark", "snapshot_KotlinTest_Light")) {
+    if (kotlinTestMethods != listOf("snapshot_KotlinTest{Dark}", "snapshot_KotlinTest{Light}")) {
         return "Unexpected kotlin.test methods: $kotlinTestMethods"
     }
 

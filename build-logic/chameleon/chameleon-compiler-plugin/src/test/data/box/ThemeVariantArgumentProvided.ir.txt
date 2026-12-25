@@ -43,21 +43,21 @@ FILE fqName:<root> fileName:/ThemeVariantArgumentProvided.kt
             FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
               BLOCK_BODY
                 CALL 'public final fun Component (): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
-    FUN name:snapshot_DefaultTheme_Dark visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_DefaultTheme{Dark} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_DefaultTheme (themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_DefaultTheme_Dark' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_DefaultTheme{Dark}' type=<root>.ComponentTest origin=null
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_DefaultTheme_Light visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_DefaultTheme{Light} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_DefaultTheme (themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_DefaultTheme_Light' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_DefaultTheme{Light}' type=<root>.ComponentTest origin=null
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
     FUN name:snapshot_ExplicitDark visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
@@ -124,8 +124,8 @@ FILE fqName:<root> fileName:/ThemeVariantArgumentProvided.kt
         CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
           TYPE_ARG T: kotlin.String
           ARG elements: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
-            CONST String type=kotlin.String value="snapshot_DefaultTheme_Dark"
-            CONST String type=kotlin.String value="snapshot_DefaultTheme_Light"
+            CONST String type=kotlin.String value="snapshot_DefaultTheme{Dark}"
+            CONST String type=kotlin.String value="snapshot_DefaultTheme{Light}"
             CONST String type=kotlin.String value="snapshot_ExplicitDark"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
@@ -203,7 +203,7 @@ FILE fqName:<root> fileName:/ThemeVariantArgumentProvided.kt
             ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
               ARG arg0: CALL 'public abstract fun get (key: K of kotlin.collections.MutableMap): V of kotlin.collections.MutableMap? declared in kotlin.collections.MutableMap' type=kotlin.collections.List<<root>.ThemeVariant>? origin=GET_ARRAY_ELEMENT
                 ARG <this>: GET_VAR 'val recorded: kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> declared in <root>.box' type=kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> origin=null
-                ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme_Light"
+                ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme{Light}"
               ARG arg1: CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<<root>.ThemeVariant> origin=null
                 TYPE_ARG T: <root>.ThemeVariant
                 ARG element: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
@@ -213,14 +213,14 @@ FILE fqName:<root> fileName:/ThemeVariantArgumentProvided.kt
                 CONST String type=kotlin.String value="Unexpected DefaultTheme_Light: "
                 CALL 'public abstract fun get (key: K of kotlin.collections.MutableMap): V of kotlin.collections.MutableMap? declared in kotlin.collections.MutableMap' type=kotlin.collections.List<<root>.ThemeVariant>? origin=GET_ARRAY_ELEMENT
                   ARG <this>: GET_VAR 'val recorded: kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> declared in <root>.box' type=kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> origin=null
-                  ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme_Light"
+                  ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme{Light}"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
             ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
               ARG arg0: CALL 'public abstract fun get (key: K of kotlin.collections.MutableMap): V of kotlin.collections.MutableMap? declared in kotlin.collections.MutableMap' type=kotlin.collections.List<<root>.ThemeVariant>? origin=GET_ARRAY_ELEMENT
                 ARG <this>: GET_VAR 'val recorded: kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> declared in <root>.box' type=kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> origin=null
-                ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme_Dark"
+                ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme{Dark}"
               ARG arg1: CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<<root>.ThemeVariant> origin=null
                 TYPE_ARG T: <root>.ThemeVariant
                 ARG element: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
@@ -230,7 +230,7 @@ FILE fqName:<root> fileName:/ThemeVariantArgumentProvided.kt
                 CONST String type=kotlin.String value="Unexpected DefaultTheme_Dark: "
                 CALL 'public abstract fun get (key: K of kotlin.collections.MutableMap): V of kotlin.collections.MutableMap? declared in kotlin.collections.MutableMap' type=kotlin.collections.List<<root>.ThemeVariant>? origin=GET_ARRAY_ELEMENT
                   ARG <this>: GET_VAR 'val recorded: kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> declared in <root>.box' type=kotlin.collections.MutableMap<kotlin.String, kotlin.collections.List<<root>.ThemeVariant>> origin=null
-                  ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme_Dark"
+                  ARG key: CONST String type=kotlin.String value="snapshot_DefaultTheme{Dark}"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ

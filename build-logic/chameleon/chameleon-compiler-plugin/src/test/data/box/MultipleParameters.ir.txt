@@ -84,21 +84,21 @@ FILE fqName:<root> fileName:/MultipleParameters.kt
             FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
               BLOCK_BODY
                 CALL 'public final fun Component (): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
-    FUN name:snapshot_ExplicitDark_saved=false visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_ExplicitDark{saved=false} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_ExplicitDark (saved: kotlin.Boolean): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_ExplicitDark_saved=false' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_ExplicitDark{saved=false}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
-    FUN name:snapshot_ExplicitDark_saved=true visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_ExplicitDark{saved=true} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_ExplicitDark (saved: kotlin.Boolean): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_ExplicitDark_saved=true' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_ExplicitDark{saved=true}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
     FUN name:snapshot_Implicit visibility:private modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
@@ -120,83 +120,83 @@ FILE fqName:<root> fileName:/MultipleParameters.kt
             FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
               BLOCK_BODY
                 CALL 'public final fun Component (): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
-    FUN name:snapshot_Implicit_Dark_saved=false_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Dark,saved=false,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Dark_saved=false_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Dark,saved=false,state=Loading}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Dark_saved=false_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Dark,saved=false,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Dark_saved=false_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Dark,saved=false,state=Success}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Dark_saved=true_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Dark,saved=true,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Dark_saved=true_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Dark,saved=true,state=Loading}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Dark_saved=true_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Dark,saved=true,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Dark_saved=true_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Dark,saved=true,state=Success}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Light_saved=false_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Light,saved=false,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Light_saved=false_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Light,saved=false,state=Loading}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Light_saved=false_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Light,saved=false,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Light_saved=false_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Light,saved=false,state=Success}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Light_saved=true_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Light,saved=true,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Light_saved=true_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Light,saved=true,state=Loading}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Implicit_Light_saved=true_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Implicit{Light,saved=true,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Implicit (saved: kotlin.Boolean, state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit_Light_saved=true_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Implicit{Light,saved=true,state=Success}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
@@ -323,7 +323,7 @@ FILE fqName:<root> fileName:/MultipleParameters.kt
                       CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
                         ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
                           GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
-                    ARG prefix: CONST String type=kotlin.String value="snapshot_Implicit_"
+                    ARG prefix: CONST String type=kotlin.String value="snapshot_Implicit{"
       VAR name:explicitMethods type:kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> [val]
         CALL 'public final fun filter <T> (<this>: kotlin.collections.Iterable<T of kotlin.collections.filter>, predicate: kotlin.Function1<T of kotlin.collections.filter, kotlin.Boolean>): kotlin.collections.List<T of kotlin.collections.filter> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
           TYPE_ARG T: @[FlexibleNullability] java.lang.reflect.Method?
@@ -338,7 +338,7 @@ FILE fqName:<root> fileName:/MultipleParameters.kt
                       CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
                         ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
                           GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
-                    ARG prefix: CONST String type=kotlin.String value="snapshot_ExplicitDark_"
+                    ARG prefix: CONST String type=kotlin.String value="snapshot_ExplicitDark{"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ

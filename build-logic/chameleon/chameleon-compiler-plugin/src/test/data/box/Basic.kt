@@ -38,7 +38,7 @@ fun box(): String {
         .filter { Modifier.isPublic(it.modifiers) && it.isAnnotationPresent(Test::class.java) }
         .sortedBy { it.name }
 
-    val expectedNames = listOf("snapshot_Component_Dark", "snapshot_Component_Light")
+    val expectedNames = listOf("snapshot_Component{Dark}", "snapshot_Component{Light}")
     if (testMethods.map { it.name } != expectedNames) {
         return "Expected $expectedNames but got ${testMethods.map { it.name }}"
     }
@@ -50,11 +50,11 @@ fun box(): String {
         recorded[method.name] = instance.snapshotTester.snapshots.toList()
     }
 
-    if (recorded["snapshot_Component_Light"] != listOf(ThemeVariant.Light)) {
-        return "Unexpected Light snapshots: ${recorded["snapshot_Component_Light"]}"
+    if (recorded["snapshot_Component{Light}"] != listOf(ThemeVariant.Light)) {
+        return "Unexpected Light snapshots: ${recorded["snapshot_Component{Light}"]}"
     }
-    if (recorded["snapshot_Component_Dark"] != listOf(ThemeVariant.Dark)) {
-        return "Unexpected Dark snapshots: ${recorded["snapshot_Component_Dark"]}"
+    if (recorded["snapshot_Component{Dark}"] != listOf(ThemeVariant.Dark)) {
+        return "Unexpected Dark snapshots: ${recorded["snapshot_Component{Dark}"]}"
     }
 
     return "OK"

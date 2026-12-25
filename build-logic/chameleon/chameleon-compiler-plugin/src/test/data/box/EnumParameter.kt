@@ -35,12 +35,12 @@ fun box(): String {
         .sortedBy { it.name }
 
     val expectedNames = listOf(
-        "snapshot_Component_Dark_state=Error",
-        "snapshot_Component_Dark_state=Loading",
-        "snapshot_Component_Dark_state=Success",
-        "snapshot_Component_Light_state=Error",
-        "snapshot_Component_Light_state=Loading",
-        "snapshot_Component_Light_state=Success",
+        "snapshot_Component{Dark,state=Error}",
+        "snapshot_Component{Dark,state=Loading}",
+        "snapshot_Component{Dark,state=Success}",
+        "snapshot_Component{Light,state=Error}",
+        "snapshot_Component{Light,state=Loading}",
+        "snapshot_Component{Light,state=Success}",
     )
     if (testMethods.map { it.name } != expectedNames) {
         return "Expected $expectedNames but got ${testMethods.map { it.name }}"

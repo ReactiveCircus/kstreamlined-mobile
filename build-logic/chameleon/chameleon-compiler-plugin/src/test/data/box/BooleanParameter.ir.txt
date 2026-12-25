@@ -62,40 +62,40 @@ FILE fqName:<root> fileName:/BooleanParameter.kt
               BLOCK_BODY
                 CALL 'public final fun Component (saved: kotlin.Boolean): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
                   ARG saved: GET_VAR 'saved: kotlin.Boolean declared in <root>.ComponentTest.snapshot_Component' type=kotlin.Boolean origin=null
-    FUN name:snapshot_Component_Dark_saved=false visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Dark,saved=false} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (saved: kotlin.Boolean, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Dark_saved=false' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark,saved=false}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Dark_saved=true visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Dark,saved=true} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (saved: kotlin.Boolean, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Dark_saved=true' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark,saved=true}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Light_saved=false visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Light,saved=false} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (saved: kotlin.Boolean, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Light_saved=false' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light,saved=false}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=false
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Light_saved=true visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Light,saved=true} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (saved: kotlin.Boolean, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Light_saved=true' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light,saved=true}' type=<root>.ComponentTest origin=null
           ARG saved: CONST Boolean type=kotlin.Boolean value=true
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
   FUN name:Component visibility:public modality:FINAL returnType:kotlin.Unit
@@ -150,10 +150,10 @@ FILE fqName:<root> fileName:/BooleanParameter.kt
         CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
           TYPE_ARG T: kotlin.String
           ARG elements: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
-            CONST String type=kotlin.String value="snapshot_Component_Dark_saved=false"
-            CONST String type=kotlin.String value="snapshot_Component_Dark_saved=true"
-            CONST String type=kotlin.String value="snapshot_Component_Light_saved=false"
-            CONST String type=kotlin.String value="snapshot_Component_Light_saved=true"
+            CONST String type=kotlin.String value="snapshot_Component{Dark,saved=false}"
+            CONST String type=kotlin.String value="snapshot_Component{Dark,saved=true}"
+            CONST String type=kotlin.String value="snapshot_Component{Light,saved=false}"
+            CONST String type=kotlin.String value="snapshot_Component{Light,saved=true}"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ

@@ -54,8 +54,8 @@ class ChameleonGradlePluginTest {
 
         assertEquals(listOf("TEST-test.SampleTest.xml"), reportFiles.map { it.name })
         val reportXml = reportFiles.single().readText()
-        assertContains(reportXml, """<testcase name="test_Light" classname="test.SampleTest"""")
-        assertContains(reportXml, """<testcase name="test_Dark" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Light}" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Dark}" classname="test.SampleTest"""")
     }
 
     @Test
@@ -153,8 +153,8 @@ class ChameleonGradlePluginTest {
         val testCaseCount = Regex("<testcase ").findAll(reportXml).count()
         val expectedTestCaseCount = 8
         assertEquals(expectedTestCaseCount, testCaseCount)
-        assertContains(reportXml, """<testcase name="test_Light_flag=false_state=A" classname="test.SampleTest"""")
-        assertContains(reportXml, """<testcase name="test_Dark_flag=true_state=B" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Light,flag=false,state=A}" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Dark,flag=true,state=B}" classname="test.SampleTest"""")
     }
 
     @Test

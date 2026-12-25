@@ -34,8 +34,8 @@ fun box(): String {
         .sortedBy { it.name }
 
     val expectedNames = listOf(
-        "snapshot_DefaultTheme_Dark",
-        "snapshot_DefaultTheme_Light",
+        "snapshot_DefaultTheme{Dark}",
+        "snapshot_DefaultTheme{Light}",
         "snapshot_ExplicitDark",
     )
     if (testMethods.map { it.name } != expectedNames) {
@@ -49,11 +49,11 @@ fun box(): String {
         recorded[method.name] = instance.snapshotTester.snapshots.toList()
     }
 
-    if (recorded["snapshot_DefaultTheme_Light"] != listOf(ThemeVariant.Light)) {
-        return "Unexpected DefaultTheme_Light: ${recorded["snapshot_DefaultTheme_Light"]}"
+    if (recorded["snapshot_DefaultTheme{Light}"] != listOf(ThemeVariant.Light)) {
+        return "Unexpected DefaultTheme_Light: ${recorded["snapshot_DefaultTheme{Light}"]}"
     }
-    if (recorded["snapshot_DefaultTheme_Dark"] != listOf(ThemeVariant.Dark)) {
-        return "Unexpected DefaultTheme_Dark: ${recorded["snapshot_DefaultTheme_Dark"]}"
+    if (recorded["snapshot_DefaultTheme{Dark}"] != listOf(ThemeVariant.Dark)) {
+        return "Unexpected DefaultTheme_Dark: ${recorded["snapshot_DefaultTheme{Dark}"]}"
     }
     if (recorded["snapshot_ExplicitDark"] != listOf(ThemeVariant.Dark)) {
         return "Unexpected ExplicitDark: ${recorded["snapshot_ExplicitDark"]}"

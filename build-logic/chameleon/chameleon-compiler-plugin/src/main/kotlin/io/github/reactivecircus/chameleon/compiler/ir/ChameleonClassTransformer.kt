@@ -203,8 +203,8 @@ internal class ChameleonClassTransformer(
         originalAnnotations: List<IrAnnotation>,
         combination: List<Pair<IrValueParameter, ArgumentOption>>,
     ): IrSimpleFunction {
-        val suffix = combination.joinToString(separator = "_") { it.second.suffixSegment }
-        val wrapperName = "${targetFunction.name.asString()}_$suffix"
+        val suffix = combination.joinToString(separator = ",", prefix = "{", postfix = "}") { it.second.suffixSegment }
+        val wrapperName = "${targetFunction.name.asString()}$suffix"
         val wrapper = pluginContext.irFactory.buildFun {
             startOffset = targetFunction.startOffset
             endOffset = targetFunction.endOffset

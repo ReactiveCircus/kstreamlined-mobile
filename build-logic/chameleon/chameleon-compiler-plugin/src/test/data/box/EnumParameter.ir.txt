@@ -62,58 +62,58 @@ FILE fqName:<root> fileName:/EnumParameter.kt
               BLOCK_BODY
                 CALL 'public final fun Component (state: <root>.UiState): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
                   ARG state: GET_VAR 'state: <root>.UiState declared in <root>.ComponentTest.snapshot_Component' type=<root>.UiState origin=null
-    FUN name:snapshot_Component_Dark_state=Error visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Dark,state=Error} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Dark_state=Error' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark,state=Error}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Error' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Dark_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Dark,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Dark_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark,state=Loading}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Dark_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Dark,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Dark_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark,state=Success}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Light_state=Error visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Light,state=Error} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Light_state=Error' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light,state=Error}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Error' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Light_state=Loading visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Light,state=Loading} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Light_state=Loading' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light,state=Loading}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Loading' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
-    FUN name:snapshot_Component_Light_state=Success visibility:public modality:FINAL returnType:kotlin.Unit
+    FUN name:snapshot_Component{Light,state=Success} visibility:public modality:FINAL returnType:kotlin.Unit
       VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
       annotations:
         Test
       BLOCK_BODY
         CALL 'private final fun snapshot_Component (state: <root>.UiState, themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
-          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component_Light_state=Success' type=<root>.ComponentTest origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light,state=Success}' type=<root>.ComponentTest origin=null
           ARG state: GET_ENUM 'ENUM_ENTRY name:Success' type=<root>.UiState
           ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
   CLASS ENUM_CLASS name:UiState modality:FINAL visibility:public superTypes:[kotlin.Enum<<root>.UiState>]
@@ -233,12 +233,12 @@ FILE fqName:<root> fileName:/EnumParameter.kt
         CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
           TYPE_ARG T: kotlin.String
           ARG elements: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
-            CONST String type=kotlin.String value="snapshot_Component_Dark_state=Error"
-            CONST String type=kotlin.String value="snapshot_Component_Dark_state=Loading"
-            CONST String type=kotlin.String value="snapshot_Component_Dark_state=Success"
-            CONST String type=kotlin.String value="snapshot_Component_Light_state=Error"
-            CONST String type=kotlin.String value="snapshot_Component_Light_state=Loading"
-            CONST String type=kotlin.String value="snapshot_Component_Light_state=Success"
+            CONST String type=kotlin.String value="snapshot_Component{Dark,state=Error}"
+            CONST String type=kotlin.String value="snapshot_Component{Dark,state=Loading}"
+            CONST String type=kotlin.String value="snapshot_Component{Dark,state=Success}"
+            CONST String type=kotlin.String value="snapshot_Component{Light,state=Error}"
+            CONST String type=kotlin.String value="snapshot_Component{Light,state=Loading}"
+            CONST String type=kotlin.String value="snapshot_Component{Light,state=Success}"
       WHEN type=kotlin.Unit origin=IF
         BRANCH
           if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
