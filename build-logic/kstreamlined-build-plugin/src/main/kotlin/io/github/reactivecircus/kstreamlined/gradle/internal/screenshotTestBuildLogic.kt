@@ -1,6 +1,5 @@
 package io.github.reactivecircus.kstreamlined.gradle.internal
 
-import app.cash.burst.gradle.BurstExtension
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.variant.HasUnitTestBuilder
@@ -31,15 +30,6 @@ internal fun Project.configureScreenshotTest() {
         }
         tasks.named("check").configure {
             it.dependsOn("verifyPaparazzi")
-        }
-    }
-
-    pluginManager.apply("app.cash.burst")
-    pluginManager.withPlugin("app.cash.burst") {
-        extensions.configure(BurstExtension::class.java) {
-            it.compilationFilter.set { compilation ->
-                compilation.name.endsWith("unitTest", ignoreCase = true)
-            }
         }
     }
 

@@ -48,57 +48,14 @@ class ChameleonGradlePluginTest {
 
         assertEquals(TaskOutcome.SUCCESS, result.task(":test")?.outcome)
 
-        val reports = project.rootBuildDir().walkTopDown().filter {
+        val reportFiles = project.rootBuildDir().walkTopDown().filter {
             it.isFile && it.path.contains("test-results/test/") && it.extension == "xml"
-        }.map { it.name }
+        }.toList()
 
-        assertContains(reports, "TEST-test.SampleTest_Light.xml")
-        assertContains(reports, "TEST-test.SampleTest_Dark.xml")
-    }
-
-    @Test
-    fun `Chameleon plugin always runs before Burst plugin`() {
-        val project = TestFixture(
-            sources = listOf(
-                Source.kotlin(
-                    """
-                    |package test
-                    |
-                    |import io.github.reactivecircus.chameleon.runtime.Chameleon
-                    |import kotlin.test.Test
-                    |
-                    |@Chameleon
-                    |class SampleTest {
-                    |    private val snapshotTester = SnapshotTester()
-                    |
-                    |    @Test
-                    |    fun test() {
-                    |        snapshotTester.snapshot()
-                    |    }
-                    |}
-                    """.trimMargin(),
-                )
-                    .withPath(
-                        packagePath = "test",
-                        className = "SampleTest",
-                    )
-                    .withSourceSet("test")
-                    .build(),
-                SnapshotTesterSource,
-            ),
-            applyBurstGradlePluginBeforeChameleon = true,
-        ).build()
-
-        val result = build(project.rootDir, ":test")
-
-        assertEquals(TaskOutcome.SUCCESS, result.task(":test")?.outcome)
-
-        val reports = project.rootBuildDir().walkTopDown().filter {
-            it.isFile && it.path.contains("test-results/test/") && it.extension == "xml"
-        }.map { it.name }
-
-        assertContains(reports, "TEST-test.SampleTest_Light.xml")
-        assertContains(reports, "TEST-test.SampleTest_Dark.xml")
+        assertEquals(listOf("TEST-test.SampleTest.xml"), reportFiles.map { it.name })
+        val reportXml = reportFiles.single().readText()
+        assertContains(reportXml, """<testcase name="test{Light}" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Dark}" classname="test.SampleTest"""")
     }
 
     @Test
@@ -137,67 +94,37 @@ class ChameleonGradlePluginTest {
 
         assertEquals(TaskOutcome.SUCCESS, result.task(":test")?.outcome)
 
-        val reports = project.rootBuildDir().walkTopDown().filter {
+        val reportFiles = project.rootBuildDir().walkTopDown().filter {
             it.isFile && it.path.contains("test-results/test/") && it.extension == "xml"
-        }.map { it.name }
+        }.toList()
 
-        assertEquals(reports.toList().size, 1)
-        assertContains(reports, "TEST-test.SampleTest.xml")
+        assertEquals(listOf("TEST-test.SampleTest.xml"), reportFiles.map { it.name })
+        val reportXml = reportFiles.single().readText()
+        assertContains(reportXml, """<testcase name="test" classname="test.SampleTest"""")
     }
 
     @Test
-    fun `build fails with redundant Burst annotation`() {
+    fun `generates parameterized tests for Boolean and Enum function parameters`() {
         val project = TestFixture(
             sources = listOf(
                 Source.kotlin(
                     """
                     |package test
                     |
-                    |import app.cash.burst.Burst
                     |import io.github.reactivecircus.chameleon.runtime.Chameleon
                     |import kotlin.test.Test
                     |
-                    |@Burst
-                    |@Chameleon
-                    |class SampleTest {
-                    |    private val snapshotTester = SnapshotTester()
-                    |
-                    |    @Test
-                    |    fun test() {
-                    |        snapshotTester.snapshot()
-                    |    }
+                    |enum class State {
+                    |    A,
+                    |    B,
                     |}
-                    """.trimMargin(),
-                )
-                    .withPath(packagePath = "test", className = "SampleTest")
-                    .withSourceSet("test")
-                    .build(),
-                SnapshotTesterSource,
-            ),
-        ).build()
-
-        val result = buildAndFail(project.rootDir, ":test")
-
-        assertContains(result.output, "`@Burst` annotation is redundant on classes annotated with `@Chameleon`.")
-    }
-
-    @Test
-    fun `build fails when missing Burst plugin`() {
-        val project = TestFixture(
-            sources = listOf(
-                Source.kotlin(
-                    """
-                    |package test
-                    |
-                    |import io.github.reactivecircus.chameleon.runtime.Chameleon
-                    |import kotlin.test.Test
                     |
                     |@Chameleon
                     |class SampleTest {
                     |    private val snapshotTester = SnapshotTester()
                     |
                     |    @Test
-                    |    fun test() {
+                    |    fun test(flag: Boolean, state: State) {
                     |        snapshotTester.snapshot()
                     |    }
                     |}
@@ -211,14 +138,81 @@ class ChameleonGradlePluginTest {
                     .build(),
                 SnapshotTesterSource,
             ),
-            applyBurstGradlePlugin = false,
+        ).build()
+
+        val result = build(project.rootDir, ":test")
+
+        assertEquals(TaskOutcome.SUCCESS, result.task(":test")?.outcome)
+
+        val reportFiles = project.rootBuildDir().walkTopDown().filter {
+            it.isFile && it.path.contains("test-results/test/") && it.extension == "xml"
+        }.toList()
+
+        assertEquals(listOf("TEST-test.SampleTest.xml"), reportFiles.map { it.name })
+        val reportXml = reportFiles.single().readText()
+        val testCaseCount = Regex("<testcase ").findAll(reportXml).count()
+        val expectedTestCaseCount = 8
+        assertEquals(expectedTestCaseCount, testCaseCount)
+        assertContains(reportXml, """<testcase name="test{Light,flag=false,state=A}" classname="test.SampleTest"""")
+        assertContains(reportXml, """<testcase name="test{Dark,flag=true,state=B}" classname="test.SampleTest"""")
+    }
+
+    @Test
+    fun `build fails when Chameleon class has primary constructor parameters`() {
+        val project = TestFixture(
+            sources = listOf(
+                Source.kotlin(
+                    """
+                    |package test
+                    |
+                    |import io.github.reactivecircus.chameleon.runtime.Chameleon
+                    |
+                    |@Chameleon
+                    |class SampleTest(val value: Int)
+                    """.trimMargin(),
+                )
+                    .withPath(packagePath = "test", className = "SampleTest")
+                    .withSourceSet("test")
+                    .build(),
+                SnapshotTesterSource,
+            ),
+        ).build()
+
+        val result = buildAndFail(project.rootDir, ":test")
+
+        assertContains(result.output, "`@Chameleon` class `SampleTest` must not have primary constructor parameters.")
+    }
+
+    @Test
+    fun `build fails when Test function has unsupported parameter type`() {
+        val project = TestFixture(
+            sources = listOf(
+                Source.kotlin(
+                    """
+                    |package test
+                    |
+                    |import io.github.reactivecircus.chameleon.runtime.Chameleon
+                    |import kotlin.test.Test
+                    |
+                    |@Chameleon
+                    |class SampleTest {
+                    |    @Test
+                    |    fun test(unsupported: String) {}
+                    |}
+                    """.trimMargin(),
+                )
+                    .withPath(packagePath = "test", className = "SampleTest")
+                    .withSourceSet("test")
+                    .build(),
+                SnapshotTesterSource,
+            ),
         ).build()
 
         val result = buildAndFail(project.rootDir, ":test")
 
         assertContains(
             result.output,
-            "Could not find annotation class <app/cash/burst/Burst>. Please make sure the `app.cash.burst` plugin has been applied to the project.",
+            "Parameter `unsupported` of `@Test` function `test` in `@Chameleon` class has unsupported type `String`.",
         )
     }
 

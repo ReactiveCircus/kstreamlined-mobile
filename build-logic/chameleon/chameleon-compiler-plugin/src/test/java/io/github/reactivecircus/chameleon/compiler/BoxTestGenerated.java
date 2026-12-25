@@ -31,15 +31,39 @@ public class BoxTestGenerated extends AbstractBoxTest {
   }
 
   @Test
-  @TestMetadata("ExistingThemeVariantProperty.kt")
-  public void testExistingThemeVariantProperty() {
-    run("ExistingThemeVariantProperty.kt");
+  @TestMetadata("BooleanParameter.kt")
+  public void testBooleanParameter() {
+    run("BooleanParameter.kt");
+  }
+
+  @Test
+  @TestMetadata("EnumParameter.kt")
+  public void testEnumParameter() {
+    run("EnumParameter.kt");
+  }
+
+  @Test
+  @TestMetadata("JUnitAndKotlinTestAnnotations.kt")
+  public void testJUnitAndKotlinTestAnnotations() {
+    run("JUnitAndKotlinTestAnnotations.kt");
+  }
+
+  @Test
+  @TestMetadata("MultipleParameters.kt")
+  public void testMultipleParameters() {
+    run("MultipleParameters.kt");
   }
 
   @Test
   @TestMetadata("NoSnapshotFunctionCalls.kt")
   public void testNoSnapshotFunctionCalls() {
     run("NoSnapshotFunctionCalls.kt");
+  }
+
+  @Test
+  @TestMetadata("PropagatedAnnotations.kt")
+  public void testPropagatedAnnotations() {
+    run("PropagatedAnnotations.kt");
   }
 
   @Test

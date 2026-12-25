@@ -11,34 +11,13 @@ class TestFixture(
     private val sources: List<Source>,
     private val snapshotFunction: String = "test/SnapshotTester.snapshot",
     private val themeVariantEnum: String = "test/ThemeVariant",
-    private val applyBurstGradlePlugin: Boolean = true,
-    private val applyBurstGradlePluginBeforeChameleon: Boolean = false,
 ) : AbstractGradleProject() {
     fun build(): GradleProject {
         return newGradleProjectBuilder(GradleProject.DslKind.KOTLIN)
             .withRootProject {
                 sources = this@TestFixture.sources
                 withBuildScript {
-                    plugins(
-                        buildList {
-                            add(Plugins.KotlinJvm)
-                            when {
-                                !applyBurstGradlePlugin -> {
-                                    add(Plugins.Chameleon)
-                                }
-
-                                applyBurstGradlePluginBeforeChameleon -> {
-                                    add(Plugins.Burst)
-                                    add(Plugins.Chameleon)
-                                }
-
-                                else -> {
-                                    add(Plugins.Chameleon)
-                                    add(Plugins.Burst)
-                                }
-                            }
-                        },
-                    )
+                    plugins(listOf(Plugins.KotlinJvm, Plugins.Chameleon))
                     withKotlin(
                         buildString {
                             appendLine(
@@ -81,10 +60,6 @@ private object Plugins {
     val Chameleon = Plugin(
         id = "io.github.reactivecircus.chameleon",
         version = PLUGIN_UNDER_TEST_VERSION,
-    )
-    val Burst = Plugin(
-        id = "app.cash.burst",
-        version = System.getProperty("io.github.reactivecircus.chameleon.gradle.test.burst-version"),
     )
 }
 

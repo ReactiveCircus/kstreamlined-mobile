@@ -5,7 +5,6 @@ gradle-develocityPlugin = "4.6.1"
 gradle-toolchainsResolverPlugin = "1.0.0"
 appVersioning = "2.0.0-alpha.2"
 paparazzi = "2.0.0-alpha06"
-burst = "2.15.0"
 licensee = "1.14.1"
 apollo = "5.2.0"
 apollo-normalized-cache = "1.0.9"
@@ -71,7 +70,6 @@ plugin-powerAssert = { module = "org.jetbrains.kotlin:kotlin-power-assert", vers
 plugin-agp = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
 plugin-appVersioning = { module = "io.github.reactivecircus.appversioning:app-versioning-gradle-plugin", version.ref = "appVersioning" }
 plugin-paparazzi = { module = "app.cash.paparazzi:paparazzi-gradle-plugin", version.ref = "paparazzi" }
-plugin-burst = { module = "app.cash.burst:burst-gradle-plugin", version.ref = "burst" }
 plugin-licensee = { module = "app.cash.licensee:licensee-gradle-plugin", version.ref = "licensee" }
 plugin-metro = { module = "dev.zacsweers.metro:dev.zacsweers.metro.gradle.plugin", version.ref = "metro" }
 plugin-apollo = { module = "com.apollographql.apollo:apollo-gradle-plugin", version.ref = "apollo" }
@@ -148,7 +146,6 @@ licentia-runtime = { module = "io.github.reactivecircus.licentia:licentia-runtim
 routebinding-runtime = { module = "io.github.reactivecircus.routebinding:routebinding-runtime" }
 kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin" }
 paparazzi = { module = "app.cash.paparazzi:paparazzi", version.ref = "paparazzi" }
-burst = { module = "app.cash.burst:burst", version.ref = "burst" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 okio-fakefilesystem = { module = "com.squareup.okio:okio-fakefilesystem", version.ref = "okio" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }

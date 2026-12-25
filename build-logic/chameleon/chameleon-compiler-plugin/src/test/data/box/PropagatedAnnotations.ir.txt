@@ -1,0 +1,307 @@
+FILE fqName:<root> fileName:/PropagatedAnnotations.kt
+  CLASS ANNOTATION_CLASS name:CustomTag modality:OPEN visibility:public superTypes:[kotlin.Annotation]
+    annotations:
+      Retention(value = AnnotationRetention.RUNTIME)
+      Target(allowedTargets = [AnnotationTarget.FUNCTION] type=kotlin.Array<out kotlin.annotation.AnnotationTarget> varargElementType=kotlin.annotation.AnnotationTarget)
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.CustomTag
+    PROPERTY name:name visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'name: kotlin.String declared in <root>.CustomTag.<init>' type=kotlin.String origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-name> visibility:public modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.CustomTag
+        correspondingProperty: PROPERTY name:name visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-name> (): kotlin.String declared in <root>.CustomTag'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+              receiver: GET_VAR '<this>: <root>.CustomTag declared in <root>.CustomTag.<get-name>' type=<root>.CustomTag origin=null
+    CONSTRUCTOR visibility:public returnType:<root>.CustomTag [primary]
+      VALUE_PARAMETER kind:Regular name:name index:0 type:kotlin.String
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS ANNOTATION_CLASS name:CustomTag modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Annotation
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Annotation
+  CLASS CLASS name:ComponentTest modality:FINAL visibility:public superTypes:[kotlin.Any]
+    annotations:
+      Chameleon
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:<root>.ComponentTest
+    PROPERTY name:snapshotTester visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:snapshotTester type:<root>.SnapshotTester visibility:private [final]
+        EXPRESSION_BODY
+          CONSTRUCTOR_CALL 'public constructor <init> () declared in <root>.SnapshotTester' type=<root>.SnapshotTester origin=null
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-snapshotTester> visibility:public modality:FINAL returnType:<root>.SnapshotTester
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
+        correspondingProperty: PROPERTY name:snapshotTester visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-snapshotTester> (): <root>.SnapshotTester declared in <root>.ComponentTest'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:snapshotTester type:<root>.SnapshotTester visibility:private [final]' type=<root>.SnapshotTester origin=null
+              receiver: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.<get-snapshotTester>' type=<root>.ComponentTest origin=null
+    CONSTRUCTOR visibility:public returnType:<root>.ComponentTest [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:ComponentTest modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:snapshot_Component visibility:private modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
+      VALUE_PARAMETER kind:Regular name:themeVariant index:1 type:<root>.ThemeVariant
+      BLOCK_BODY
+        CALL 'public final fun snapshot (addSurface: kotlin.Boolean, themeVariant: <root>.ThemeVariant, content: @[Composable] kotlin.Function0<kotlin.Unit>): kotlin.Unit declared in <root>.SnapshotTester' type=kotlin.Unit origin=null
+          ARG <this>: CALL 'public final fun <get-snapshotTester> (): <root>.SnapshotTester declared in <root>.ComponentTest' type=<root>.SnapshotTester origin=GET_PROPERTY
+            ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component' type=<root>.ComponentTest origin=IMPLICIT_ARGUMENT
+          ARG themeVariant: GET_VAR 'themeVariant: <root>.ThemeVariant declared in <root>.ComponentTest.snapshot_Component' type=<root>.ThemeVariant origin=null
+          ARG content: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+              BLOCK_BODY
+                CALL 'public final fun Component (): kotlin.Unit declared in <root>' type=kotlin.Unit origin=null
+    FUN name:snapshot_Component{Dark} visibility:public modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
+      annotations:
+        Ignore(value = "temporarily disabled")
+        CustomTag(name = "smoke")
+        Test
+      BLOCK_BODY
+        CALL 'private final fun snapshot_Component (themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Dark}' type=<root>.ComponentTest origin=null
+          ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Dark' type=<root>.ThemeVariant
+    FUN name:snapshot_Component{Light} visibility:public modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:<root>.ComponentTest
+      annotations:
+        Ignore(value = "temporarily disabled")
+        CustomTag(name = "smoke")
+        Test
+      BLOCK_BODY
+        CALL 'private final fun snapshot_Component (themeVariant: <root>.ThemeVariant): kotlin.Unit declared in <root>.ComponentTest' type=kotlin.Unit origin=null
+          ARG <this>: GET_VAR '<this>: <root>.ComponentTest declared in <root>.ComponentTest.snapshot_Component{Light}' type=<root>.ComponentTest origin=null
+          ARG themeVariant: GET_ENUM 'ENUM_ENTRY name:Light' type=<root>.ThemeVariant
+  FUN name:Component visibility:public modality:FINAL returnType:kotlin.Unit
+    annotations:
+      Composable
+    BLOCK_BODY
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:clazz type:java.lang.Class<<root>.ComponentTest> [val]
+        CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<{T of kotlin.jvm.<get-java> & Any}>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<<root>.ComponentTest> origin=GET_PROPERTY
+          TYPE_ARG T: <root>.ComponentTest
+          ARG <this>: CLASS_REFERENCE 'CLASS CLASS name:ComponentTest modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.reflect.KClass<<root>.ComponentTest>
+      VAR name:helper type:@[FlexibleNullability] java.lang.reflect.Method? [val]
+        CALL 'public open fun getDeclaredMethod (p0: @[FlexibleNullability] kotlin.String?, vararg p1: @[FlexibleNullability] java.lang.Class<*>?): @[FlexibleNullability] java.lang.reflect.Method? declared in java.lang.Class' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+          ARG <this>: GET_VAR 'val clazz: java.lang.Class<<root>.ComponentTest> declared in <root>.box' type=java.lang.Class<<root>.ComponentTest> origin=null
+          ARG p0: CONST String type=kotlin.String value="snapshot_Component"
+          ARG p1: VARARG type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.Class<*>?>? varargElementType=@[FlexibleNullability] java.lang.Class<*>?
+            CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<{T of kotlin.jvm.<get-java> & Any}>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<<root>.ThemeVariant> origin=GET_PROPERTY
+              TYPE_ARG T: <root>.ThemeVariant
+              ARG <this>: CLASS_REFERENCE 'CLASS ENUM_CLASS name:ThemeVariant modality:FINAL visibility:public superTypes:[kotlin.Enum<<root>.ThemeVariant>]' type=kotlin.reflect.KClass<<root>.ThemeVariant>
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+            ARG <this>: CALL 'public open fun isPrivate (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+              ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                  GET_VAR 'val helper: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+          then: BLOCK type=kotlin.Unit origin=null
+            RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+              CONST String type=kotlin.String value="Expected private helper"
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun isNotEmpty <T> (<this>: kotlin.Array<out T of kotlin.collections.isNotEmpty>): kotlin.Boolean declared in kotlin.collections' type=kotlin.Boolean origin=null
+            TYPE_ARG T: @[FlexibleNullability] kotlin.Annotation?
+            ARG <this>: TYPE_OP type=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?> origin=IMPLICIT_NOTNULL typeOperand=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>
+              CALL 'public open fun getAnnotations (): @[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? declared in java.lang.reflect.Method' type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? origin=GET_PROPERTY
+                ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                  GET_VAR 'val helper: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+          then: BLOCK type=kotlin.Unit origin=null
+            RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+              STRING_CONCATENATION type=kotlin.String
+                CONST String type=kotlin.String value="Expected no annotations on private helper, got "
+                CALL 'public final fun toList <T> (<this>: kotlin.Array<out T of kotlin.collections.toList>): kotlin.collections.List<T of kotlin.collections.toList> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] kotlin.Annotation?> origin=null
+                  TYPE_ARG T: @[FlexibleNullability] kotlin.Annotation?
+                  ARG <this>: TYPE_OP type=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?> origin=IMPLICIT_NOTNULL typeOperand=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>
+                    CALL 'public open fun getAnnotations (): @[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? declared in java.lang.reflect.Method' type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] kotlin.Annotation?>? origin=GET_PROPERTY
+                      ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                        GET_VAR 'val helper: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+      VAR name:testMethods type:kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> [val]
+        CALL 'public final fun sortedBy <T, R> (<this>: kotlin.collections.Iterable<T of kotlin.collections.sortedBy>, selector: kotlin.Function1<T of kotlin.collections.sortedBy, R of kotlin.collections.sortedBy?>): kotlin.collections.List<T of kotlin.collections.sortedBy> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+          TYPE_ARG T: @[FlexibleNullability] java.lang.reflect.Method?
+          TYPE_ARG R: kotlin.String
+          ARG <this>: CALL 'public final fun filter <T> (<this>: kotlin.Array<out T of kotlin.collections.filter>, predicate: kotlin.Function1<T of kotlin.collections.filter, kotlin.Boolean>): kotlin.collections.List<T of kotlin.collections.filter> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+            TYPE_ARG T: @[FlexibleNullability] java.lang.reflect.Method?
+            ARG <this>: TYPE_OP type=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.reflect.Method?> origin=IMPLICIT_NOTNULL typeOperand=@[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.reflect.Method?>
+              CALL 'public open fun getDeclaredMethods (): @[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.reflect.Method?>? declared in java.lang.Class' type=@[FlexibleNullability] @[FlexibleArrayElementVariance] kotlin.Array<out @[FlexibleNullability] java.lang.reflect.Method?>? origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val clazz: java.lang.Class<<root>.ComponentTest> declared in <root>.box' type=java.lang.Class<<root>.ComponentTest> origin=null
+            ARG predicate: FUN_EXPR type=kotlin.Function1<@[FlexibleNullability] java.lang.reflect.Method?, kotlin.Boolean> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Boolean
+                VALUE_PARAMETER kind:Regular name:it index:0 type:@[FlexibleNullability] java.lang.reflect.Method?
+                BLOCK_BODY
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: @[FlexibleNullability] java.lang.reflect.Method?): kotlin.Boolean declared in <root>.box'
+                    WHEN type=kotlin.Boolean origin=ANDAND
+                      BRANCH
+                        if: CALL 'public open fun isPublic (p0: kotlin.Int): kotlin.Boolean declared in java.lang.reflect.Modifier' type=kotlin.Boolean origin=null
+                          ARG p0: CALL 'public open fun getModifiers (): kotlin.Int declared in java.lang.reflect.Method' type=kotlin.Int origin=GET_PROPERTY
+                            ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                              GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                        then: CALL 'public open fun isAnnotationPresent (p0: @[FlexibleNullability] java.lang.Class<out @[FlexibleNullability] kotlin.Annotation?>?): kotlin.Boolean declared in java.lang.reflect.Method' type=kotlin.Boolean origin=null
+                          ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                            GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                          ARG p0: CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<{T of kotlin.jvm.<get-java> & Any}>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<org.junit.Test> origin=GET_PROPERTY
+                            TYPE_ARG T: org.junit.Test
+                            ARG <this>: CLASS_REFERENCE 'CLASS ANNOTATION_CLASS name:Test modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<org.junit.Test>
+                      BRANCH
+                        if: CONST Boolean type=kotlin.Boolean value=true
+                        then: CONST Boolean type=kotlin.Boolean value=false
+          ARG selector: FUN_EXPR type=kotlin.Function1<@[FlexibleNullability] java.lang.reflect.Method?, kotlin.String?> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String?
+              VALUE_PARAMETER kind:Regular name:it index:0 type:@[FlexibleNullability] java.lang.reflect.Method?
+              BLOCK_BODY
+                RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: @[FlexibleNullability] java.lang.reflect.Method?): kotlin.String? declared in <root>.box'
+                  CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
+                    ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                      GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public final fun map <T, R> (<this>: kotlin.collections.Iterable<T of kotlin.collections.map>, transform: kotlin.Function1<T of kotlin.collections.map, R of kotlin.collections.map>): kotlin.collections.List<R of kotlin.collections.map> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] kotlin.String?> origin=null
+                TYPE_ARG T: @[FlexibleNullability] java.lang.reflect.Method?
+                TYPE_ARG R: @[FlexibleNullability] kotlin.String?
+                ARG <this>: GET_VAR 'val testMethods: kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> declared in <root>.box' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+                ARG transform: FUN_EXPR type=kotlin.Function1<@[FlexibleNullability] java.lang.reflect.Method?, @[FlexibleNullability] kotlin.String?> origin=LAMBDA
+                  FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:@[FlexibleNullability] kotlin.String?
+                    VALUE_PARAMETER kind:Regular name:it index:0 type:@[FlexibleNullability] java.lang.reflect.Method?
+                    BLOCK_BODY
+                      RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: @[FlexibleNullability] java.lang.reflect.Method?): @[FlexibleNullability] kotlin.String? declared in <root>.box'
+                        CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
+                          ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                            GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+              ARG arg1: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
+                TYPE_ARG T: kotlin.String
+                ARG elements: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
+                  CONST String type=kotlin.String value="snapshot_Component{Dark}"
+                  CONST String type=kotlin.String value="snapshot_Component{Light}"
+          then: BLOCK type=kotlin.Unit origin=null
+            RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+              STRING_CONCATENATION type=kotlin.String
+                CONST String type=kotlin.String value="Unexpected methods: "
+                CALL 'public final fun map <T, R> (<this>: kotlin.collections.Iterable<T of kotlin.collections.map>, transform: kotlin.Function1<T of kotlin.collections.map, R of kotlin.collections.map>): kotlin.collections.List<R of kotlin.collections.map> declared in kotlin.collections' type=kotlin.collections.List<@[FlexibleNullability] kotlin.String?> origin=null
+                  TYPE_ARG T: @[FlexibleNullability] java.lang.reflect.Method?
+                  TYPE_ARG R: @[FlexibleNullability] kotlin.String?
+                  ARG <this>: GET_VAR 'val testMethods: kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> declared in <root>.box' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+                  ARG transform: FUN_EXPR type=kotlin.Function1<@[FlexibleNullability] java.lang.reflect.Method?, @[FlexibleNullability] kotlin.String?> origin=LAMBDA
+                    FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:@[FlexibleNullability] kotlin.String?
+                      VALUE_PARAMETER kind:Regular name:it index:0 type:@[FlexibleNullability] java.lang.reflect.Method?
+                      BLOCK_BODY
+                        RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: @[FlexibleNullability] java.lang.reflect.Method?): @[FlexibleNullability] kotlin.String? declared in <root>.box'
+                          CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
+                            ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                              GET_VAR 'it: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box.<anonymous>' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+      BLOCK type=kotlin.Unit origin=FOR_LOOP
+        VAR FOR_LOOP_ITERATOR name:tmp_0 type:kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> [val]
+          CALL 'public abstract fun iterator (): kotlin.collections.Iterator<E of kotlin.collections.List> declared in kotlin.collections.List' type=kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> origin=FOR_LOOP_ITERATOR
+            ARG <this>: GET_VAR 'val testMethods: kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> declared in <root>.box' type=kotlin.collections.List<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+        WHILE label=null origin=FOR_LOOP_INNER_WHILE
+          condition: CALL 'public abstract fun hasNext (): kotlin.Boolean declared in kotlin.collections.Iterator' type=kotlin.Boolean origin=FOR_LOOP_HAS_NEXT
+            ARG <this>: GET_VAR 'val tmp_0: kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> declared in <root>.box' type=kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+          body: BLOCK type=kotlin.Unit origin=FOR_LOOP_INNER_WHILE
+            VAR FOR_LOOP_VARIABLE name:method type:@[FlexibleNullability] java.lang.reflect.Method? [val]
+              CALL 'public abstract fun next (): T of kotlin.collections.Iterator declared in kotlin.collections.Iterator' type=@[FlexibleNullability] java.lang.reflect.Method? origin=FOR_LOOP_NEXT
+                ARG <this>: GET_VAR 'val tmp_0: kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> declared in <root>.box' type=kotlin.collections.Iterator<@[FlexibleNullability] java.lang.reflect.Method?> origin=null
+            BLOCK type=kotlin.Unit origin=null
+              VAR name:ignore type:org.junit.Ignore [val]
+                BLOCK type=org.junit.Ignore origin=ELVIS
+                  VAR IR_TEMPORARY_VARIABLE name:tmp_1 type:@[FlexibleNullability] org.junit.Ignore? [val]
+                    CALL 'public open fun getAnnotation <T> (p0: @[FlexibleNullability] java.lang.Class<@[FlexibleNullability] T of java.lang.reflect.Method.getAnnotation?>?): @[FlexibleNullability] T of java.lang.reflect.Method.getAnnotation? declared in java.lang.reflect.Method' type=@[FlexibleNullability] org.junit.Ignore? origin=null
+                      TYPE_ARG T: @[FlexibleNullability] org.junit.Ignore?
+                      ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                        GET_VAR 'val method: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                      ARG p0: CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<{T of kotlin.jvm.<get-java> & Any}>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<@[FlexibleNullability] org.junit.Ignore?> origin=GET_PROPERTY
+                        TYPE_ARG T: @[FlexibleNullability] org.junit.Ignore?
+                        ARG <this>: CLASS_REFERENCE 'CLASS ANNOTATION_CLASS name:Ignore modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<org.junit.Ignore>
+                  WHEN type=org.junit.Ignore origin=null
+                    BRANCH
+                      if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                        ARG arg0: GET_VAR 'val tmp_1: @[FlexibleNullability] org.junit.Ignore? declared in <root>.box' type=@[FlexibleNullability] org.junit.Ignore? origin=null
+                        ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                      then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+                        STRING_CONCATENATION type=kotlin.String
+                          CONST String type=kotlin.String value="Missing @Ignore on "
+                          CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
+                            ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                              GET_VAR 'val method: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                    BRANCH
+                      if: CONST Boolean type=kotlin.Boolean value=true
+                      then: GET_VAR 'val tmp_1: @[FlexibleNullability] org.junit.Ignore? declared in <root>.box' type=@[FlexibleNullability] org.junit.Ignore? origin=null
+              WHEN type=kotlin.Unit origin=IF
+                BRANCH
+                  if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                    ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                      ARG arg0: CALL 'public final fun <get-value> (): kotlin.String declared in org.junit.Ignore' type=kotlin.String origin=GET_PROPERTY
+                        ARG <this>: GET_VAR 'val ignore: org.junit.Ignore declared in <root>.box' type=org.junit.Ignore origin=null
+                      ARG arg1: CONST String type=kotlin.String value="temporarily disabled"
+                  then: BLOCK type=kotlin.Unit origin=null
+                    RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+                      STRING_CONCATENATION type=kotlin.String
+                        CONST String type=kotlin.String value="Unexpected @Ignore value: "
+                        CALL 'public final fun <get-value> (): kotlin.String declared in org.junit.Ignore' type=kotlin.String origin=GET_PROPERTY
+                          ARG <this>: GET_VAR 'val ignore: org.junit.Ignore declared in <root>.box' type=org.junit.Ignore origin=null
+              VAR name:tag type:<root>.CustomTag [val]
+                BLOCK type=<root>.CustomTag origin=ELVIS
+                  VAR IR_TEMPORARY_VARIABLE name:tmp_2 type:@[FlexibleNullability] <root>.CustomTag? [val]
+                    CALL 'public open fun getAnnotation <T> (p0: @[FlexibleNullability] java.lang.Class<@[FlexibleNullability] T of java.lang.reflect.Method.getAnnotation?>?): @[FlexibleNullability] T of java.lang.reflect.Method.getAnnotation? declared in java.lang.reflect.Method' type=@[FlexibleNullability] <root>.CustomTag? origin=null
+                      TYPE_ARG T: @[FlexibleNullability] <root>.CustomTag?
+                      ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                        GET_VAR 'val method: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                      ARG p0: CALL 'public final fun <get-java> <T> (<this>: kotlin.reflect.KClass<{T of kotlin.jvm.<get-java> & Any}>): java.lang.Class<T of kotlin.jvm.<get-java>> declared in kotlin.jvm' type=java.lang.Class<@[FlexibleNullability] <root>.CustomTag?> origin=GET_PROPERTY
+                        TYPE_ARG T: @[FlexibleNullability] <root>.CustomTag?
+                        ARG <this>: CLASS_REFERENCE 'CLASS ANNOTATION_CLASS name:CustomTag modality:OPEN visibility:public superTypes:[kotlin.Annotation]' type=kotlin.reflect.KClass<<root>.CustomTag>
+                  WHEN type=<root>.CustomTag origin=null
+                    BRANCH
+                      if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                        ARG arg0: GET_VAR 'val tmp_2: @[FlexibleNullability] <root>.CustomTag? declared in <root>.box' type=@[FlexibleNullability] <root>.CustomTag? origin=null
+                        ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                      then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+                        STRING_CONCATENATION type=kotlin.String
+                          CONST String type=kotlin.String value="Missing @CustomTag on "
+                          CALL 'public open fun getName (): @[FlexibleNullability] kotlin.String? declared in java.lang.reflect.Method' type=@[FlexibleNullability] kotlin.String? origin=GET_PROPERTY
+                            ARG <this>: TYPE_OP type=java.lang.reflect.Method origin=IMPLICIT_NOTNULL typeOperand=java.lang.reflect.Method
+                              GET_VAR 'val method: @[FlexibleNullability] java.lang.reflect.Method? declared in <root>.box' type=@[FlexibleNullability] java.lang.reflect.Method? origin=null
+                    BRANCH
+                      if: CONST Boolean type=kotlin.Boolean value=true
+                      then: GET_VAR 'val tmp_2: @[FlexibleNullability] <root>.CustomTag? declared in <root>.box' type=@[FlexibleNullability] <root>.CustomTag? origin=null
+              WHEN type=kotlin.Unit origin=IF
+                BRANCH
+                  if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                    ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                      ARG arg0: CALL 'public final fun <get-name> (): kotlin.String declared in <root>.CustomTag' type=kotlin.String origin=GET_PROPERTY
+                        ARG <this>: GET_VAR 'val tag: <root>.CustomTag declared in <root>.box' type=<root>.CustomTag origin=null
+                      ARG arg1: CONST String type=kotlin.String value="smoke"
+                  then: BLOCK type=kotlin.Unit origin=null
+                    RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+                      STRING_CONCATENATION type=kotlin.String
+                        CONST String type=kotlin.String value="Unexpected @CustomTag value: "
+                        CALL 'public final fun <get-name> (): kotlin.String declared in <root>.CustomTag' type=kotlin.String origin=GET_PROPERTY
+                          ARG <this>: GET_VAR 'val tag: <root>.CustomTag declared in <root>.box' type=<root>.CustomTag origin=null
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in <root>'
+        CONST String type=kotlin.String value="OK"

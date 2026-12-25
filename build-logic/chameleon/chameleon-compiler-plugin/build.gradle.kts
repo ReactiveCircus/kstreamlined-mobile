@@ -23,7 +23,6 @@ idea {
 }
 
 val chameleonRuntimeClasspath = configurations.create("chameleonRuntimeClasspath") { isTransitive = false }
-val burstRuntimeClasspath = configurations.create("burstRuntimeClasspath") { isTransitive = false }
 
 dependencies {
     // enable Ktlint formatting
@@ -37,7 +36,6 @@ dependencies {
     testImplementation(kotlin("compiler"))
 
     chameleonRuntimeClasspath(project(":chameleon:chameleon-runtime"))
-    burstRuntimeClasspath(libs.burst)
 
     // Dependencies required to run the internal test framework.
     testRuntimeOnly(kotlin("reflect"))
@@ -85,7 +83,6 @@ tasks.withType<Test> {
     workingDir = rootDir
 
     systemProperty("chameleonRuntime.classpath", chameleonRuntimeClasspath.asPath)
-    systemProperty("burstRuntime.classpath", burstRuntimeClasspath.asPath)
 
     // Satisfy JDK paths normalization checks with CHECK_COMPILER_OUTPUT directive, we don't run tests on different JDKs.
     environment("JDK_1_8", "")

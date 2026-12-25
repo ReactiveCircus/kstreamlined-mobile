@@ -76,6 +76,6 @@ public class SnapshotTester(
         val fullQualifiedName = className
         val packageName = fullQualifiedName.substringBeforeLast('.', missingDelimiterValue = "")
         val className = fullQualifiedName.substringAfterLast('.')
-        return TestName(packageName, className, methodName)
+        return TestName(packageName, className, methodName.replace('{', '[').replace('}', ']'))
     }
 }

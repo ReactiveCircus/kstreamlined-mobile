@@ -56,7 +56,6 @@ tasks.withType<Detekt>().configureEach {
 
 tasks.withType<Test> {
     systemProperty("io.github.reactivecircus.chameleon.gradle.test.kotlin-version", libs.versions.kotlin.get())
-    systemProperty("io.github.reactivecircus.chameleon.gradle.test.burst-version", libs.versions.burst.get())
 }
 
 gradleTestKitSupport {

@@ -1,0 +1,11 @@
+/UnsupportedTestParameterType.kt:10:9: error: Parameter `text` of `@Test` function `junitUnsupported` in `@Chameleon` class has unsupported type `String`. Only non-nullable `Boolean` and `Enum` types are supported.
+
+/UnsupportedTestParameterType.kt:11:9: error: Parameter `count` of `@Test` function `junitUnsupported` in `@Chameleon` class has unsupported type `Int`. Only non-nullable `Boolean` and `Enum` types are supported.
+
+/UnsupportedTestParameterType.kt:12:9: error: Parameter `nullableBool` of `@Test` function `junitUnsupported` in `@Chameleon` class has unsupported type `Boolean?`. Only non-nullable `Boolean` and `Enum` types are supported.
+
+/UnsupportedTestParameterType.kt:13:9: error: Parameter `nullableEnum` of `@Test` function `junitUnsupported` in `@Chameleon` class has unsupported type `ThemeVariant?`. Only non-nullable `Boolean` and `Enum` types are supported.
+
+/UnsupportedTestParameterType.kt:14:9: error: Parameter `flags` of `@Test` function `junitUnsupported` in `@Chameleon` class has unsupported type `BooleanArray`. Only non-nullable `Boolean` and `Enum` types are supported.
+
+/UnsupportedTestParameterType.kt:19:9: error: Parameter `text` of `@Test` function `kotlinTestUnsupported` in `@Chameleon` class has unsupported type `String`. Only non-nullable `Boolean` and `Enum` types are supported.

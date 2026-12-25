@@ -1,170 +1,273 @@
 package io.github.reactivecircus.chameleon.compiler.ir
 
-import io.github.reactivecircus.chameleon.compiler.addDefaultGetterWithSameVisibility
-import org.jetbrains.kotlin.backend.common.IrElementTransformerVoidWithContext
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
+import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.Modality
-import org.jetbrains.kotlin.ir.IrStatement
+import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
-import org.jetbrains.kotlin.ir.builders.declarations.addBackingField
-import org.jetbrains.kotlin.ir.builders.declarations.addProperty
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
+import org.jetbrains.kotlin.ir.builders.declarations.buildFun
+import org.jetbrains.kotlin.ir.builders.irBlockBody
+import org.jetbrains.kotlin.ir.builders.irCall
+import org.jetbrains.kotlin.ir.builders.irGet
+import org.jetbrains.kotlin.ir.builders.irReturn
 import org.jetbrains.kotlin.ir.declarations.IrClass
-import org.jetbrains.kotlin.ir.declarations.IrConstructor
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
-import org.jetbrains.kotlin.ir.declarations.IrFunction
-import org.jetbrains.kotlin.ir.declarations.IrProperty
-import org.jetbrains.kotlin.ir.declarations.createExpressionBody
+import org.jetbrains.kotlin.ir.declarations.IrEnumEntry
+import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
+import org.jetbrains.kotlin.ir.declarations.IrParameterKind
+import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
+import org.jetbrains.kotlin.ir.declarations.IrValueParameter
+import org.jetbrains.kotlin.ir.expressions.IrAnnotation
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
-import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
-import org.jetbrains.kotlin.ir.expressions.impl.IrAnnotationImpl
-import org.jetbrains.kotlin.ir.expressions.impl.IrCallImpl
+import org.jetbrains.kotlin.ir.expressions.impl.IrConstImpl
+import org.jetbrains.kotlin.ir.expressions.impl.IrGetEnumValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
 import org.jetbrains.kotlin.ir.types.defaultType
 import org.jetbrains.kotlin.ir.types.getClass
-import org.jetbrains.kotlin.ir.util.callableId
-import org.jetbrains.kotlin.ir.util.classId
-import org.jetbrains.kotlin.ir.util.getArgumentsWithIr
+import org.jetbrains.kotlin.ir.util.copyTo
+import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
+import org.jetbrains.kotlin.ir.util.functions
 import org.jetbrains.kotlin.ir.util.hasAnnotation
-import org.jetbrains.kotlin.ir.util.primaryConstructor
-import org.jetbrains.kotlin.ir.util.properties
+import org.jetbrains.kotlin.ir.util.isEnumClass
+import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
+import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.name.Name
 
 internal class ChameleonClassTransformer(
     private val pluginContext: IrPluginContext,
     private val chameleonSymbols: ChameleonSymbols,
-    private val burstSymbols: BurstSymbols,
-) : IrElementTransformerVoidWithContext() {
-    override fun visitClassNew(declaration: IrClass): IrStatement {
-        // skip transform if class isn't annotated with chameleon annotation
-        if (!declaration.hasAnnotation(chameleonSymbols.chameleonAnnotation)) return super.visitClassNew(declaration)
-
-        // skip transform if class already has theme variant property
-        if (declaration.findThemeVariantProperty() != null) return super.visitClassNew(declaration)
-
-        // annotate the class with @Burst
-        val burstClass = burstSymbols.burstAnnotation
-        val burstConstructor = burstClass.owner.primaryConstructor
-        declaration.annotations += IrAnnotationImpl(
-            startOffset = UNDEFINED_OFFSET,
-            endOffset = UNDEFINED_OFFSET,
-            type = burstClass.defaultType,
-            symbol = burstConstructor!!.symbol,
-            typeArgumentsCount = 0,
-            constructorTypeArgumentsCount = 0,
-        )
-
-        declaration.transform(
-            transformer = SnapshotCallTransformer(
-                themeVariantProperty = { declaration.getOrCreateThemeVariantProperty() },
-            ),
-            data = null,
-        )
-
-        // move the added themeVariant property to the top of the declarations after the constructors
-        val themeVariantProperty = declaration.findThemeVariantProperty()
-        if (themeVariantProperty != null) {
-            declaration.declarations.remove(themeVariantProperty)
-            val newIndex = declaration.declarations.indexOfLast { it is IrConstructor } + 1
-            declaration.declarations.add(newIndex, themeVariantProperty)
+) {
+    fun transform(moduleFragment: IrModuleFragment) {
+        for (file in moduleFragment.files) {
+            for (declaration in file.declarations) {
+                if (declaration is IrClass) {
+                    visitClass(declaration)
+                }
+            }
         }
-
-        return super.visitClassNew(declaration)
     }
 
-    private fun IrClass.getOrCreateThemeVariantProperty(): IrProperty {
-        val existing = findThemeVariantProperty()
-        if (existing != null) return existing
+    private fun visitClass(declaration: IrClass) {
+        if (declaration.hasAnnotation(chameleonSymbols.chameleonAnnotation)) {
+            val candidateFunctions = declaration.functions.filter { fn ->
+                fn.overriddenSymbols.isEmpty() &&
+                    chameleonSymbols.testAnnotations.any { fn.hasAnnotation(it) }
+            }.toList()
 
-        val propertyName = Name.identifier("themeVariant")
-        val propertyType = chameleonSymbols.themeVariantEnum.defaultType
-        val ctorParam = primaryConstructor?.addValueParameter {
-            name = propertyName
-            type = propertyType
-            origin = IrDeclarationOrigin.DEFINED
-        } ?: error("Missing primary constructor from class '${name.asString()}'.")
+            for (function in candidateFunctions) {
+                transformTestFunction(declaration, function)
+            }
+        }
 
-        return addProperty {
-            name = propertyName
-            visibility = DescriptorVisibilities.PRIVATE
-            modality = Modality.FINAL
-        }.apply {
-            backingField = addBackingField {
-                type = propertyType
-                isFinal = true
-            }.apply {
-                initializer = factory.createExpressionBody(
-                    IrGetValueImpl(
-                        startOffset = UNDEFINED_OFFSET,
-                        endOffset = UNDEFINED_OFFSET,
-                        type = propertyType,
-                        symbol = ctorParam.symbol,
-                        origin = IrStatementOrigin.INITIALIZE_PROPERTY_FROM_PARAMETER,
-                    ),
+        for (child in declaration.declarations) {
+            if (child is IrClass) {
+                visitClass(child)
+            }
+        }
+    }
+
+    private fun transformTestFunction(parentClass: IrClass, function: IrSimpleFunction) {
+        val regularParams = function.parameters.filter { it.kind == IrParameterKind.Regular }
+        val paramDimensions = mutableListOf<ParameterDimension>()
+        for (param in regularParams) {
+            val dimension = createParameterDimension(param) ?: return
+            paramDimensions += dimension
+        }
+
+        val unconfiguredSnapshotCalls = collectUnconfiguredSnapshotCalls(function)
+        val needsThemeVariant = unconfiguredSnapshotCalls.isNotEmpty()
+        if (!needsThemeVariant && paramDimensions.isEmpty()) return
+
+        val originalAnnotations = function.annotations.toList()
+        function.annotations = emptyList()
+        function.visibility = DescriptorVisibilities.PRIVATE
+
+        val allDimensions = mutableListOf<ParameterDimension>()
+        if (needsThemeVariant) {
+            val themeParamName = if (regularParams.none { it.name.asString() == "themeVariant" }) {
+                "themeVariant"
+            } else {
+                "\$themeVariant"
+            }
+            val injectedThemeParam = function.addValueParameter {
+                name = Name.identifier(themeParamName)
+                type = chameleonSymbols.themeVariantEnum.defaultType
+            }
+            val themeParamIndex = chameleonSymbols.snapshotThemeParamIndex
+            for (call in unconfiguredSnapshotCalls) {
+                call.arguments[themeParamIndex] = IrGetValueImpl(
+                    startOffset = call.startOffset,
+                    endOffset = call.endOffset,
+                    type = injectedThemeParam.type,
+                    symbol = injectedThemeParam.symbol,
                 )
             }
-            val irClass = this@getOrCreateThemeVariantProperty
-            addDefaultGetterWithSameVisibility(irClass, pluginContext.irBuiltIns)
-        }
-    }
-
-    private fun IrClass.findThemeVariantProperty(): IrProperty? = properties.firstOrNull {
-        it.backingField?.type?.getClass()?.classId == chameleonSymbols.themeVariantEnum.owner.classId
-    }
-
-    private inner class SnapshotCallTransformer(
-        private val themeVariantProperty: () -> IrProperty,
-    ) : IrElementTransformerVoidWithContext() {
-        override fun visitCall(expression: IrCall): IrExpression {
-            // skip if not snapshot function call
-            if (expression.symbol.owner.callableId != chameleonSymbols.snapshotFunction.owner.callableId) {
-                return super.visitCall(expression)
-            }
-
-            val themeVariantEnumClassId = chameleonSymbols.themeVariantEnum.owner.classId
-
-            // skip if themeVariant argument is already provided
-            if (expression.getArgumentsWithIr().any { it.first.type.getClass()?.classId == themeVariantEnumClassId }) {
-                return super.visitCall(expression)
-            }
-
-            // get the parent class's themeVariant property
-            val themeVariantProperty = themeVariantProperty()
-
-            // find the themeVariant parameter from the snapshot function
-            val themeVariantParam = expression.symbol.owner.parameters.first {
-                it.type.getClass()?.classId == themeVariantEnumClassId
-            }
-
-            // get current function's dispatcher receiver
-            val dispatchReceiver = (currentFunction?.irElement as? IrFunction)?.dispatchReceiverParameter
-                ?: return super.visitCall(expression)
-            val dispatchReceiverGet = IrGetValueImpl(
-                startOffset = expression.startOffset,
-                endOffset = expression.endOffset,
-                type = dispatchReceiver.type,
-                symbol = dispatchReceiver.symbol,
-                origin = IrStatementOrigin.IMPLICIT_ARGUMENT,
+            allDimensions += ParameterDimension(
+                targetParam = injectedThemeParam,
+                options = chameleonSymbols.themeVariantEntries.map { entry ->
+                    ArgumentOption(
+                        suffixSegment = entry.name.asString(),
+                        createArg = {
+                            IrGetEnumValueImpl(
+                                startOffset = UNDEFINED_OFFSET,
+                                endOffset = UNDEFINED_OFFSET,
+                                type = injectedThemeParam.type,
+                                symbol = entry.symbol,
+                            )
+                        },
+                    )
+                },
             )
-
-            // create a call to the property getter
-            val propertyGetterCall = IrCallImpl(
-                expression.startOffset,
-                expression.endOffset,
-                themeVariantProperty.getter!!.returnType,
-                themeVariantProperty.getter!!.symbol,
-                typeArgumentsCount = 0,
-                origin = IrStatementOrigin.GET_PROPERTY,
-            ).apply {
-                arguments[0] = dispatchReceiverGet
-            }
-
-            // set the argument at the parameter's index
-            expression.arguments[themeVariantParam.indexInParameters] = propertyGetterCall
-
-            return super.visitCall(expression)
         }
+        allDimensions += paramDimensions
+
+        val combinations = cartesianProduct(allDimensions)
+        val insertionIndex = declarationInsertionIndex(parentClass, function)
+        val wrappers = combinations.map { combination ->
+            createWrapperFunction(
+                parentClass = parentClass,
+                targetFunction = function,
+                originalAnnotations = originalAnnotations,
+                combination = combination,
+            )
+        }
+        parentClass.declarations.addAll(insertionIndex, wrappers)
+        for (wrapper in wrappers) {
+            pluginContext.metadataDeclarationRegistrar.registerFunctionAsMetadataVisible(wrapper)
+        }
+    }
+
+    private fun createParameterDimension(param: IrValueParameter): ParameterDimension? {
+        val paramName = param.name.asString()
+        if (param.type == pluginContext.irBuiltIns.booleanType) {
+            return ParameterDimension(
+                targetParam = param,
+                options = listOf(false, true).map { value ->
+                    ArgumentOption(
+                        suffixSegment = "$paramName=$value",
+                        createArg = {
+                            IrConstImpl.boolean(
+                                startOffset = UNDEFINED_OFFSET,
+                                endOffset = UNDEFINED_OFFSET,
+                                type = pluginContext.irBuiltIns.booleanType,
+                                value = value,
+                            )
+                        },
+                    )
+                },
+            )
+        }
+        val paramClass = param.type.getClass()
+        if (paramClass != null && paramClass.isEnumClass) {
+            val entries = paramClass.declarations.filterIsInstance<IrEnumEntry>()
+            if (entries.isEmpty()) return null
+            return ParameterDimension(
+                targetParam = param,
+                options = entries.map { entry ->
+                    ArgumentOption(
+                        suffixSegment = "$paramName=${entry.name.asString()}",
+                        createArg = {
+                            IrGetEnumValueImpl(
+                                startOffset = UNDEFINED_OFFSET,
+                                endOffset = UNDEFINED_OFFSET,
+                                type = param.type,
+                                symbol = entry.symbol,
+                            )
+                        },
+                    )
+                },
+            )
+        }
+        return null
+    }
+
+    private fun collectUnconfiguredSnapshotCalls(function: IrSimpleFunction): List<IrCall> {
+        val body = function.body ?: return emptyList()
+        val calls = mutableListOf<IrCall>()
+        val snapshotSymbol = chameleonSymbols.snapshotFunction
+        val themeParamIndex = chameleonSymbols.snapshotThemeParamIndex
+        body.acceptChildrenVoid(
+            object : IrVisitorVoid() {
+                override fun visitElement(element: IrElement) {
+                    element.acceptChildrenVoid(this)
+                }
+
+                override fun visitCall(expression: IrCall) {
+                    if (expression.symbol == snapshotSymbol && expression.arguments[themeParamIndex] == null) {
+                        calls += expression
+                    }
+                    super.visitCall(expression)
+                }
+            },
+        )
+        return calls
+    }
+
+    private fun createWrapperFunction(
+        parentClass: IrClass,
+        targetFunction: IrSimpleFunction,
+        originalAnnotations: List<IrAnnotation>,
+        combination: List<Pair<IrValueParameter, ArgumentOption>>,
+    ): IrSimpleFunction {
+        val suffix = combination.joinToString(separator = ",", prefix = "{", postfix = "}") { it.second.suffixSegment }
+        val wrapperName = "${targetFunction.name.asString()}$suffix"
+        val wrapper = pluginContext.irFactory.buildFun {
+            startOffset = targetFunction.startOffset
+            endOffset = targetFunction.endOffset
+            origin = IrDeclarationOrigin.DEFINED
+            name = Name.identifier(wrapperName)
+            visibility = DescriptorVisibilities.PUBLIC
+            modality = Modality.FINAL
+            returnType = targetFunction.returnType
+        }
+        wrapper.parent = parentClass
+        wrapper.parameters = listOf(parentClass.thisReceiver!!.copyTo(wrapper))
+        wrapper.annotations = originalAnnotations.map { it.deepCopyWithSymbols(wrapper) }
+        wrapper.body = DeclarationIrBuilder(pluginContext, wrapper.symbol).irBlockBody {
+            val call = irCall(targetFunction.symbol).apply {
+                arguments[0] = irGet(wrapper.dispatchReceiverParameter!!)
+                for ([targetParam, option] in combination) {
+                    arguments[targetParam.indexInParameters] = option.createArg()
+                }
+            }
+            if (targetFunction.returnType == pluginContext.irBuiltIns.unitType) {
+                +call
+            } else {
+                +irReturn(call)
+            }
+        }
+        return wrapper
+    }
+
+    private fun declarationInsertionIndex(parentClass: IrClass, function: IrSimpleFunction): Int {
+        val index = parentClass.declarations.indexOf(function)
+        return if (index >= 0) index + 1 else parentClass.declarations.size
+    }
+
+    private class ArgumentOption(
+        val suffixSegment: String,
+        val createArg: () -> IrExpression,
+    )
+
+    private class ParameterDimension(
+        val targetParam: IrValueParameter,
+        val options: List<ArgumentOption>,
+    )
+
+    private fun cartesianProduct(
+        dimensions: List<ParameterDimension>,
+    ): List<List<Pair<IrValueParameter, ArgumentOption>>> {
+        var acc = listOf<List<Pair<IrValueParameter, ArgumentOption>>>(emptyList())
+        for (dimension in dimensions) {
+            acc = acc.flatMap { prefix ->
+                dimension.options.map { option ->
+                    prefix + (dimension.targetParam to option)
+                }
+            }
+        }
+        return acc
     }
 }

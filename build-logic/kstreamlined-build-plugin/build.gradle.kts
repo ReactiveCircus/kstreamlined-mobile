@@ -67,7 +67,6 @@ dependencies {
     implementation(libs.plugin.detekt)
     implementation(libs.plugin.agp)
     implementation(libs.plugin.appVersioning)
-    implementation(libs.plugin.burst)
     implementation(libs.plugin.licensee)
     implementation(libs.plugin.paparazzi)
     implementation(libs.plugin.metro)

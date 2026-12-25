@@ -25,8 +25,32 @@ public class FirDiagnosticTestGenerated extends AbstractFirDiagnosticTest {
   }
 
   @Test
-  @TestMetadata("RedundantBurstAnnotation.kt")
-  public void testRedundantBurstAnnotation() {
-    run("RedundantBurstAnnotation.kt");
+  @TestMetadata("ConstructorParametersNotAllowed.kt")
+  public void testConstructorParametersNotAllowed() {
+    run("ConstructorParametersNotAllowed.kt");
+  }
+
+  @Test
+  @TestMetadata("DefaultTestParameterValueNotAllowed.kt")
+  public void testDefaultTestParameterValueNotAllowed() {
+    run("DefaultTestParameterValueNotAllowed.kt");
+  }
+
+  @Test
+  @TestMetadata("InvalidClassTarget.kt")
+  public void testInvalidClassTarget() {
+    run("InvalidClassTarget.kt");
+  }
+
+  @Test
+  @TestMetadata("SuspendAndGenericTestFunctionNotAllowed.kt")
+  public void testSuspendAndGenericTestFunctionNotAllowed() {
+    run("SuspendAndGenericTestFunctionNotAllowed.kt");
+  }
+
+  @Test
+  @TestMetadata("UnsupportedTestParameterType.kt")
+  public void testUnsupportedTestParameterType() {
+    run("UnsupportedTestParameterType.kt");
   }
 }
