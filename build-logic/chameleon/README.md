@@ -1,13 +1,13 @@
 Chameleon
 =========
 
-A Kotlin compiler plugin that supports generating parameterized snapshot tests for each theme variant with [Burst](https://github.com/cashapp/burst).
+A Kotlin compiler plugin that supports generating parameterized snapshot tests for each theme variant.
 
 ## How It Works
 
 When a test class is annotated with `@Chameleon`, the compiler plugin performs IR transforms to:
-- Add a `themeVariant: ThemeVariant` (enum) property to the class as a constructor parameter
-- Assign the value of the `themeVariant` property to the `themeVariant` parameter of all `snapshot` function calls in the class
+- Transform each `@Test` function into a `private` helper that passes a `themeVariant: ThemeVariant` (enum) parameter to `snapshot` function calls
+- Generate a `@Test` function for each enum entry of `ThemeVariant`
 
 Before the IR transform:
 
@@ -29,26 +29,28 @@ class SampleTest {
 After the transform, the IR equivalent of the following will be produced:
 
 ```kt
-@Burst // added during IR transform
 @Chameleon
-class SampleTest(
-    private val themeVariant: ThemeVariant // added during IR transform
-) {
+class SampleTest {
     @get:Rule
     val snapshotTester = SnapshotTester()
 
-    @Test
-    fun snapshot_MyUi() {
+    private fun snapshot_MyUi(
+        themeVariant: ThemeVariant,
+    ) {
         snapshotTester.snapshot(
-            themeVariant = themeVariant, // added during IR transform
+            themeVariant = themeVariant,
         ) {
             MyUi()
         }
     }
+
+    @Test
+    fun `snapshot_MyUi{Light}`() = snapshot_MyUi(themeVariant = ThemeVariant.Light)
+
+    @Test
+    fun `snapshot_MyUi{Dark}`() = snapshot_MyUi(themeVariant = ThemeVariant.Dark)
 }
 ```
-
-Burst will then generate separate tests for each enum entry of `ThemeVariant`.
 
 ## Setup
 
@@ -57,7 +59,6 @@ Apply the Chameleon Gradle plugin in `build.gradle.kts`:
 ```kt
 plugins {
     id("io.github.reactivecircus.chameleon")
-    id("app.cash.burst")
 }
 ```
 
@@ -89,7 +90,7 @@ enum class ThemeVariant {
 
 ## Usage
 
-Annotate the snapshot test class `@Chameleon`:
+Annotate the snapshot test class with `@Chameleon`:
 
 ```kt
 import io.github.reactivecircus.chameleon.runtime.Chameleon
@@ -107,11 +108,34 @@ class ButtonTest {
 }
 ```
 
-When running the tests, Burst will generate separate tests for each enum entry of `ThemeVariant`:
+When running the tests, separate tests will be generated for each enum entry of `ThemeVariant`:
 
 ```
-ButtonTest_Dark > snapshot_Button PASSED
-ButtonTest_Light > snapshot_Button PASSED
+ButtonTest > snapshot_Button{Light} PASSED
+ButtonTest > snapshot_Button{Dark} PASSED
+```
+
+`@Test` functions can also declare non-nullable `Boolean` and `Enum` parameters:
+
+```kt
+@Chameleon
+class SwitchTest {
+    val snapshotTester = SnapshotTester()
+
+    @Test
+    fun snapshot_Switch(selected: Boolean) {
+        snapshotTester.snapshot {
+            Switch(selected = selected, onSelectedChange = {})
+        }
+    }
+}
+```
+
+```
+SwitchTest > snapshot_Switch{Light,selected=false} PASSED
+SwitchTest > snapshot_Switch{Light,selected=true} PASSED
+SwitchTest > snapshot_Switch{Dark,selected=false} PASSED
+SwitchTest > snapshot_Switch{Dark,selected=true} PASSED
 ```
 
 ## IDE Support
@@ -119,3 +143,7 @@ ButtonTest_Light > snapshot_Button PASSED
 To enable rendering diagnostics directly in the IDE:
 1. Make sure K2 mode is enabled
 2. Set `kotlin.k2.only.bundled.compiler.plugins.enabled` to false in the Registry
+
+## Credit
+
+Test parameterization in Chameleon is inspired by [Burst](https://github.com/cashapp/burst).
