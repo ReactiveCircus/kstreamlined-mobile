@@ -17,11 +17,6 @@ public class ChameleonGradlePlugin : KotlinCompilerPluginSupportPlugin {
     }
 
     override fun applyToCompilation(kotlinCompilation: KotlinCompilation<*>): Provider<List<SubpluginOption>> {
-        kotlinCompilation.compileTaskProvider.configure {
-            it.compilerOptions.freeCompilerArgs.add(
-                "-Xcompiler-plugin-order=$ChameleonCompilerPluginId>$BurstCompilerPluginId",
-            )
-        }
         val project = kotlinCompilation.target.project
         project.pluginManager.withPlugin("com.android.base") {
             if (project.plugins.hasPlugin(KotlinBaseApiPlugin::class.java)) {
@@ -67,4 +62,3 @@ public class ChameleonGradlePlugin : KotlinCompilerPluginSupportPlugin {
 }
 
 private const val ChameleonCompilerPluginId = "io.github.reactivecircus.chameleon.compiler"
-private const val BurstCompilerPluginId = "app.cash.burst.kotlin"

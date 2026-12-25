@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.config.MessageCollectorAccess
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrarAdapter
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
+import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.ALLOW_KOTLIN_PACKAGE
 import org.jetbrains.kotlin.test.model.TestModule
 import org.jetbrains.kotlin.test.services.EnvironmentConfigurator
 import org.jetbrains.kotlin.test.services.RuntimeClasspathProvider
@@ -26,7 +27,9 @@ fun TestConfigurationBuilder.configurePlugin() {
     useDirectives(ChameleonDirectives)
     useCustomRuntimeClasspathProviders(::ChameleonRuntimeClassPathProvider)
     useAdditionalSourceProviders(::AdditionalFilesProvider)
-    configureBurstRuntime()
+    defaultDirectives {
+        +ALLOW_KOTLIN_PACKAGE
+    }
 }
 
 private class ChameleonExtensionRegistrarConfigurator(

@@ -1,0 +1,1 @@
+/ConstructorParametersNotAllowed.kt:7:20: error: `@Chameleon` class `ComponentTest` must not have primary constructor parameters.

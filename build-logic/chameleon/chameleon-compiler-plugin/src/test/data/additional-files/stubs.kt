@@ -1,9 +1,3 @@
-@Retention(AnnotationRetention.RUNTIME)
-annotation class Test
-
-@Retention(AnnotationRetention.RUNTIME)
-annotation class Rule
-
 @Retention(AnnotationRetention.BINARY)
 @Target(
     AnnotationTarget.FUNCTION,

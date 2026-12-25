@@ -1,0 +1,9 @@
+/SuspendAndGenericTestFunctionNotAllowed.kt:9:17: error: `@Test` function `junitSuspend` in `@Chameleon` class cannot be `suspend`.
+
+/SuspendAndGenericTestFunctionNotAllowed.kt:12:5: error: 'suspend' functions annotated with '@kotlin.test.Test' are unsupported.
+
+/SuspendAndGenericTestFunctionNotAllowed.kt:12:17: error: `@Test` function `kotlinTestSuspend` in `@Chameleon` class cannot be `suspend`.
+
+/SuspendAndGenericTestFunctionNotAllowed.kt:15:13: error: `@Test` function `junitGeneric` in `@Chameleon` class cannot declare type parameters.
+
+/SuspendAndGenericTestFunctionNotAllowed.kt:18:13: error: `@Test` function `kotlinTestGeneric` in `@Chameleon` class cannot declare type parameters.

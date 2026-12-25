@@ -1,0 +1,3 @@
+/DefaultTestParameterValueNotAllowed.kt:10:26: error: Parameter `saved` of `@Test` function `snapshot_Component` in `@Chameleon` class cannot have a default value.
+
+/DefaultTestParameterValueNotAllowed.kt:11:33: error: Parameter `variant` of `@Test` function `snapshot_Component` in `@Chameleon` class cannot have a default value.

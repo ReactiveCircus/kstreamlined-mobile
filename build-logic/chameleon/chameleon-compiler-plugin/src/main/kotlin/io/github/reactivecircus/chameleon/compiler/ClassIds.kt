@@ -7,7 +7,11 @@ internal object ClassIds {
         val Annotation = ClassId.fromString("io/github/reactivecircus/chameleon/runtime/Chameleon")
     }
 
-    object Burst {
-        val Annotation = ClassId.fromString("app/cash/burst/Burst")
+    object JUnit {
+        val Test = ClassId.fromString("org/junit/Test")
+    }
+
+    object KotlinTest {
+        val Test = ClassId.fromString("kotlin/test/Test")
     }
 }

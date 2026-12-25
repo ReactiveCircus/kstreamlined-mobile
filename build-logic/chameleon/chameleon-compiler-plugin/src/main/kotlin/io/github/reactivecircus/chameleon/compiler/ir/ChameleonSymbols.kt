@@ -2,11 +2,14 @@
 
 package io.github.reactivecircus.chameleon.compiler.ir
 
+import io.github.reactivecircus.chameleon.compiler.ClassIds
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
+import org.jetbrains.kotlin.ir.declarations.IrEnumEntry
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
+import org.jetbrains.kotlin.ir.symbols.IrTypeAliasSymbol
 import org.jetbrains.kotlin.ir.types.getClass
 import org.jetbrains.kotlin.ir.util.classId
 import org.jetbrains.kotlin.ir.util.isEnumClass
@@ -17,6 +20,8 @@ internal class ChameleonSymbols private constructor(
     val chameleonAnnotation: IrClassSymbol,
     val snapshotFunction: IrSimpleFunctionSymbol,
     val themeVariantEnum: IrClassSymbol,
+    val themeVariantEntries: List<IrEnumEntry>,
+    val testAnnotations: Set<IrClassSymbol>,
 ) {
     companion object {
         fun create(
@@ -66,7 +71,30 @@ internal class ChameleonSymbols private constructor(
                 )
                 return null
             }
-            return ChameleonSymbols(chameleonAnnotation, snapshotFunction, themeVariantEnum)
+            val themeVariantEntries = themeVariantEnum.owner.declarations.filterIsInstance<IrEnumEntry>()
+            if (themeVariantEntries.isEmpty()) {
+                messageCollector.report(
+                    CompilerMessageSeverity.ERROR,
+                    "Theme variant enum <$themeVariantEnumId> must have at least one entry.",
+                )
+                return null
+            }
+            val testAnnotations = buildSet {
+                pluginContext.finderForBuiltins().findClass(ClassIds.JUnit.Test)?.let(::add)
+                pluginContext.finderForBuiltins().findClass(ClassIds.KotlinTest.Test)?.let(::add)
+                when (val symbol = pluginContext.finderForBuiltins().findClassifier(ClassIds.KotlinTest.Test)) {
+                    is IrClassSymbol -> add(symbol)
+                    is IrTypeAliasSymbol -> symbol.owner.expandedType.getClass()?.symbol?.let(::add)
+                    else -> Unit
+                }
+            }
+            return ChameleonSymbols(
+                chameleonAnnotation = chameleonAnnotation,
+                snapshotFunction = snapshotFunction,
+                themeVariantEnum = themeVariantEnum,
+                themeVariantEntries = themeVariantEntries,
+                testAnnotations = testAnnotations,
+            )
         }
     }
 }

@@ -1,6 +1,5 @@
 package io.github.reactivecircus.chameleon.compiler.ir
 
-import io.github.reactivecircus.chameleon.compiler.ClassIds
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
@@ -21,18 +20,11 @@ internal class ChameleonIrGenerationExtension(
             chameleonAnnotationId,
             snapshotFunctionId,
             themeVariantEnumId,
-        )
-        val burstSymbols = BurstSymbols.create(
-            pluginContext,
-            messageCollector,
-            ClassIds.Burst.Annotation,
-        )
-        if (chameleonSymbols == null || burstSymbols == null) return
+        ) ?: return
         moduleFragment.transform(
             ChameleonClassTransformer(
                 pluginContext,
                 chameleonSymbols,
-                burstSymbols,
             ),
             null,
         )

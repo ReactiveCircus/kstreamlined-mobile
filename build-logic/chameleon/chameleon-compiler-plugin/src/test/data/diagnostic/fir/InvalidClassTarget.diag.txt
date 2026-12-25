@@ -1,0 +1,13 @@
+/InvalidClassTarget.kt:7:16: error: `@Chameleon` class `AbstractTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:10:14: error: `@Chameleon` class `SealedTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:13:11: error: `@Chameleon` class `InterfaceTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:16:8: error: `@Chameleon` class `ObjectTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:19:12: error: `@Chameleon` class `EnumTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:22:18: error: `@Chameleon` class `AnnotationTest` must be a concrete, non-inner class.
+
+/InvalidClassTarget.kt:26:17: error: `@Chameleon` class `InnerTest` must be a concrete, non-inner class.
