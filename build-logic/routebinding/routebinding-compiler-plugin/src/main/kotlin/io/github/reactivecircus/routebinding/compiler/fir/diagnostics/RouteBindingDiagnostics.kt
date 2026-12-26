@@ -4,29 +4,28 @@ package io.github.reactivecircus.routebinding.compiler.fir.diagnostics
 
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMap
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.DEFAULT
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.FUNCTION_TYPE_RECEIVER
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.NAME_IDENTIFIER
-import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies.VISIBILITY_MODIFIER
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.DEFAULT
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.FUNCTION_TYPE_RECEIVER
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.NAME_IDENTIFIER
+import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds.VISIBILITY_MODIFIER
 import org.jetbrains.kotlin.diagnostics.error1
 import org.jetbrains.kotlin.diagnostics.error2
 import org.jetbrains.kotlin.diagnostics.error3
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
 import org.jetbrains.kotlin.diagnostics.rendering.CommonRenderers
 import org.jetbrains.kotlin.diagnostics.warning1
-import org.jetbrains.kotlin.psi.KtElement
 
 internal object RouteBindingDiagnostics : KtDiagnosticsContainer() {
-    val FUNCTION_MUST_BE_TOP_LEVEL by error1<KtElement, String>(NAME_IDENTIFIER)
-    val FUNCTION_MUST_BE_COMPOSABLE by error1<KtElement, String>(NAME_IDENTIFIER)
-    val FUNCTION_CANNOT_BE_PRIVATE by error1<KtElement, String>(VISIBILITY_MODIFIER)
-    val FUNCTION_CAN_BE_INTERNAL by warning1<KtElement, String>(VISIBILITY_MODIFIER)
-    val UNSUPPORTED_RECEIVER_TYPE by error2<KtElement, String, String>(FUNCTION_TYPE_RECEIVER)
-    val UNSUPPORTED_VALUE_PARAMETER_TYPE by error3<KtElement, String, String, String>(DEFAULT)
-    val UNSUPPORTED_CONTEXT_PARAMETER_TYPE by error3<KtElement, String, String, String>(DEFAULT)
-    val DUPLICATE_PARAMETER_TYPE by error2<KtElement, String, String>(DEFAULT)
-    val ROUTE_PARAMETER_TYPE_MISMATCH by error3<KtElement, String, String, String>(DEFAULT)
-    val METADATA_PROVIDER_MUST_BE_OBJECT by error1<KtElement, String>(DEFAULT)
+    val FUNCTION_MUST_BE_TOP_LEVEL by error1<String>(NAME_IDENTIFIER)
+    val FUNCTION_MUST_BE_COMPOSABLE by error1<String>(NAME_IDENTIFIER)
+    val FUNCTION_CANNOT_BE_PRIVATE by error1<String>(VISIBILITY_MODIFIER)
+    val FUNCTION_CAN_BE_INTERNAL by warning1<String>(VISIBILITY_MODIFIER)
+    val UNSUPPORTED_RECEIVER_TYPE by error2<String, String>(FUNCTION_TYPE_RECEIVER)
+    val UNSUPPORTED_VALUE_PARAMETER_TYPE by error3<String, String, String>(DEFAULT)
+    val UNSUPPORTED_CONTEXT_PARAMETER_TYPE by error3<String, String, String>(DEFAULT)
+    val DUPLICATE_PARAMETER_TYPE by error2<String, String>(DEFAULT)
+    val ROUTE_PARAMETER_TYPE_MISMATCH by error3<String, String, String>(DEFAULT)
+    val METADATA_PROVIDER_MUST_BE_OBJECT by error1<String>(DEFAULT)
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return RouteBindingRendererFactory
