@@ -1,0 +1,1 @@
+/PrivateMetadataProvider.kt:9:53: error: `PrivateMetadataProvider` cannot be private. `metadataProvider` must be accessible from the generated `NavEntryInstaller`.

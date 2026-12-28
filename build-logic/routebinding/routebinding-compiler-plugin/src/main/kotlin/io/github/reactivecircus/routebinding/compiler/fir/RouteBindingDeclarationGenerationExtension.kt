@@ -19,8 +19,6 @@ import org.jetbrains.kotlin.fir.expressions.builder.buildResolvedQualifier
 import org.jetbrains.kotlin.fir.extensions.ExperimentalTopLevelDeclarationsGenerationApi
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
-import org.jetbrains.kotlin.fir.extensions.predicate.LookupPredicate
-import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.plugin.createConstructor
 import org.jetbrains.kotlin.fir.plugin.createMemberFunction
 import org.jetbrains.kotlin.fir.plugin.createTopLevelClass
@@ -44,28 +42,15 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 internal class RouteBindingDeclarationGenerationExtension(
     session: FirSession,
 ) : MetroFirDeclarationGenerationExtension(session), FirContributionHintProvider {
-    private val hasRouteBindingAnnotation = LookupPredicate.BuilderContext.annotated(
-        ClassIds.RouteBinding.Annotation.asSingleFqName(),
-    )
-
-    private val sourceFunctions: List<FirNamedFunctionSymbol> by lazy {
-        session.predicateBasedProvider
-            .getSymbolsByPredicate(hasRouteBindingAnnotation)
-            .filterIsInstance<FirNamedFunctionSymbol>()
-    }
-
-    private val navEntryInstallerClassIds: List<ClassId> by lazy {
-        sourceFunctions.map { generateNavEntryInstallerClassId(it) }
-    }
+    private val sourceFunctionsByInstallerClassId: Map<ClassId, FirNamedFunctionSymbol>
+        get() = session.routeBindingSessionComponent.validTopLevelFunctionsByInstallerClassId
 
     private val installFunctionName = Name.identifier("install")
 
-    override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(hasRouteBindingAnnotation)
-    }
+    override fun FirDeclarationPredicateRegistrar.registerPredicates() = Unit
 
     override fun getContributionHints(): List<ContributionHint> {
-        return navEntryInstallerClassIds.map { classId ->
+        return sourceFunctionsByInstallerClassId.keys.map { classId ->
             ContributionHint(
                 contributingClassId = classId,
                 scope = ClassIds.Metro.AppScope,
@@ -74,10 +59,11 @@ internal class RouteBindingDeclarationGenerationExtension(
     }
 
     @ExperimentalTopLevelDeclarationsGenerationApi
-    override fun getTopLevelClassIds(): Set<ClassId> = navEntryInstallerClassIds.toSet()
+    override fun getTopLevelClassIds(): Set<ClassId> = sourceFunctionsByInstallerClassId.keys
 
     @ExperimentalTopLevelDeclarationsGenerationApi
-    override fun generateTopLevelClassLikeDeclaration(classId: ClassId): FirClassLikeSymbol<*> {
+    override fun generateTopLevelClassLikeDeclaration(classId: ClassId): FirClassLikeSymbol<*>? {
+        val sourceFunction = sourceFunctionsByInstallerClassId[classId] ?: return null
         return createTopLevelClass(
             classId = classId,
             key = RouteBindingKeys.NavEntryInstallerClassDeclaration,
@@ -86,7 +72,14 @@ internal class RouteBindingDeclarationGenerationExtension(
                 .getClassLikeSymbolByClassId(ClassIds.RouteBinding.NavEntryInstaller) as FirRegularClassSymbol
             superType(navEntryInstallerSymbol.defaultType().toFirResolvedTypeRef().coneType)
         }.apply {
-            replaceAnnotations(annotations + buildDeprecatedHiddenAnnotation() + buildContributesIntoSetAnnotation())
+            routeBindingTargetData = RouteBindingTargetData(sourceFunctionSymbol = sourceFunction)
+            replaceAnnotations(
+                buildList {
+                    addAll(this@apply.annotations)
+                    add(this@RouteBindingDeclarationGenerationExtension.buildDeprecatedHiddenAnnotation())
+                    add(this@RouteBindingDeclarationGenerationExtension.buildContributesIntoSetAnnotation())
+                },
+            )
             replaceDeprecationsProvider(getDeprecationsProvider(session))
         }.symbol
     }
@@ -120,14 +113,13 @@ internal class RouteBindingDeclarationGenerationExtension(
     }
 
     override fun getCallableNamesForClass(classSymbol: FirClassSymbol<*>, context: MemberGenerationContext): Set<Name> {
-        val classSymbol = context.owner
-        if (navEntryInstallerClassIds.none { it == classSymbol.classId }) return emptySet()
+        if (context.owner.classId !in sourceFunctionsByInstallerClassId) return emptySet()
         return setOf(SpecialNames.INIT, installFunctionName)
     }
 
     override fun generateConstructors(context: MemberGenerationContext): List<FirConstructorSymbol> {
         val classSymbol = context.owner
-        if (navEntryInstallerClassIds.none { it == classSymbol.classId }) return emptyList()
+        if (classSymbol.classId !in sourceFunctionsByInstallerClassId) return emptyList()
         return listOf(
             createConstructor(
                 owner = classSymbol,
@@ -144,7 +136,7 @@ internal class RouteBindingDeclarationGenerationExtension(
     ): List<FirNamedFunctionSymbol> {
         val classSymbol = context?.owner ?: return emptyList()
         return when {
-            navEntryInstallerClassIds.none { it == classSymbol.classId } -> emptyList()
+            classSymbol.classId !in sourceFunctionsByInstallerClassId -> emptyList()
             callableId.callableName != installFunctionName -> emptyList()
             else -> listOf(generateInstallFunction(classSymbol))
         }

@@ -1,12 +1,13 @@
 package io.github.reactivecircus.routebinding.compiler.ir
 
 import io.github.reactivecircus.routebinding.compiler.ClassIds
+import io.github.reactivecircus.routebinding.compiler.fir.RouteBindingTargetData
+import io.github.reactivecircus.routebinding.compiler.fir.routeBindingTargetData
 import io.github.reactivecircus.routebinding.compiler.ir.symbols.Nav3Symbols
-import org.jetbrains.kotlin.backend.common.IrElementTransformerVoidWithContext
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
-import org.jetbrains.kotlin.ir.IrStatement
+import org.jetbrains.kotlin.fir.backend.FirMetadataSource
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.builders.IrBlockBodyBuilder
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
@@ -21,7 +22,6 @@ import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
-import org.jetbrains.kotlin.ir.expressions.IrClassReference
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
 import org.jetbrains.kotlin.ir.expressions.impl.IrFunctionExpressionImpl
@@ -33,11 +33,10 @@ import org.jetbrains.kotlin.ir.types.impl.makeTypeProjection
 import org.jetbrains.kotlin.ir.util.classId
 import org.jetbrains.kotlin.ir.util.classIdOrFail
 import org.jetbrains.kotlin.ir.util.constructors
+import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.functions
-import org.jetbrains.kotlin.ir.util.getAnnotation
-import org.jetbrains.kotlin.ir.util.getPackageFragment
 import org.jetbrains.kotlin.ir.util.hasDefaultValue
-import org.jetbrains.kotlin.name.ClassId
+import org.jetbrains.kotlin.ir.util.isObject
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.types.Variance
@@ -45,26 +44,19 @@ import org.jetbrains.kotlin.types.Variance
 internal class RouteBindingClassTransformer(
     private val pluginContext: IrPluginContext,
     private val nav3Symbols: Nav3Symbols,
-    routeBindingFunctions: Sequence<IrSimpleFunction>,
-) : IrElementTransformerVoidWithContext() {
-    private val sourceFunctionsMap: Map<ClassId, IrSimpleFunction> = routeBindingFunctions
-        .associateBy { function ->
-            val classNameSuffix = ClassIds.RouteBinding.NavEntryInstaller.shortClassName.asString()
-            ClassId(
-                function.getPackageFragment().packageFqName,
-                Name.identifier("${function.name.asString()}_$classNameSuffix"),
-            )
-        }
+) {
+    fun transform(irClass: IrClass) {
+        val targetData = irClass.routeBindingTargetData
+            ?: error("Missing RouteBindingTargetData on ${irClass.classIdOrFail}")
+        val sourceFunctionSymbol = targetData.sourceFunctionSymbol
+        val sourceFunction = pluginContext.finderForSource(irClass.file)
+            .findFunctions(sourceFunctionSymbol.callableId)
+            .firstOrNull {
+                (it.owner.metadata as? FirMetadataSource.Function)?.fir?.symbol == sourceFunctionSymbol
+            }
+            ?.owner
+            ?: error("Could not find IR function for ${sourceFunctionSymbol.callableId}")
 
-    override fun visitClassNew(declaration: IrClass): IrStatement {
-        if (declaration.origin == RouteBindingOrigins.NavEntryInstallerClassDeclaration) {
-            val sourceFunction = sourceFunctionsMap.getValue(declaration.classIdOrFail)
-            transformNavEntryInstallerClass(irClass = declaration, sourceFunction = sourceFunction)
-        }
-        return super.visitClassNew(declaration)
-    }
-
-    private fun transformNavEntryInstallerClass(irClass: IrClass, sourceFunction: IrSimpleFunction) {
         irClass.constructors.forEach { constructor ->
             constructor.body = DeclarationIrBuilder(pluginContext, constructor.symbol).irBlockBody {
                 +irDelegatingConstructorCall(pluginContext.irBuiltIns.anyClass.owner.constructors.single())
@@ -78,23 +70,28 @@ internal class RouteBindingClassTransformer(
         installFunction.body = DeclarationIrBuilder(pluginContext, installFunction.symbol).irBlockBody {
             createInstallFunctionBody(
                 sourceFunction = sourceFunction,
+                targetData = targetData,
                 installFunction = installFunction,
             )
         }
     }
 
     private fun IrBlockBodyBuilder.createInstallFunctionBody(
-        sourceFunction: IrFunction,
+        sourceFunction: IrSimpleFunction,
+        targetData: RouteBindingTargetData,
         installFunction: IrFunction,
     ) {
-        val annotation = sourceFunction.getAnnotation(ClassIds.RouteBinding.Annotation.asSingleFqName())
-            ?: error("Missing @RouteBinding annotation on ${sourceFunction.name}")
-        val routeKClass = annotation.arguments.first() as IrClassReference
-        val routeType = routeKClass.symbol.defaultType
+        val finder = pluginContext.finderForSource(sourceFunction.file)
+        val routeClassId = targetData.resolveRouteClassId()
+            ?: error("Missing route argument on @RouteBinding for ${sourceFunction.name}")
+        val routeType = finder.findClass(routeClassId)?.defaultType
+            ?: error("Could not find route class <$routeClassId> for ${sourceFunction.name}")
         val entryFunction = nav3Symbols.entryFunction
 
-        val metadataProviderKClass = annotation.arguments.getOrNull(1) as? IrClassReference
-        val metadataProviderClass = metadataProviderKClass?.symbol?.owner as? IrClass
+        val metadataProviderClass = targetData.resolveMetadataProviderClassId()?.let { metadataProviderClassId ->
+            finder.findClass(metadataProviderClassId)?.owner?.takeIf { it.isObject }
+                ?: error("Could not find metadataProvider object <$metadataProviderClassId> for ${sourceFunction.name}")
+        }
         val hasMetadataProvider = metadataProviderClass != null
 
         +irCallWithSubstitutedType(entryFunction, listOf(routeType)).apply {
@@ -132,11 +129,14 @@ internal class RouteBindingClassTransformer(
                     +irCall(sourceFunction.symbol).apply {
                         sourceFunction.parameters.forEachIndexed { index, parameter ->
                             if (parameter.hasDefaultValue()) return@forEachIndexed
-                            if (parameter.type == routeType) {
+                            val parameterClassId = parameter.type.getClass()?.classId
+                            if (parameterClassId == routeClassId) {
                                 arguments[index] = irGet(itParam)
                             } else {
                                 arguments[index] = irGet(
-                                    installFunction.parameters.single { it.type == parameter.type },
+                                    installFunction.parameters.single {
+                                        it.type.getClass()?.classId == parameterClassId
+                                    },
                                 )
                             }
                         }

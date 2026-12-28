@@ -8,14 +8,15 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import DummyRoute
 import io.github.reactivecircus.routebinding.runtime.RouteBinding
 
-@RouteBinding(DummyRoute::class)
+data object Route1 : NavKey
+
+@RouteBinding(Route1::class)
 @Composable
 internal fun SharedTransitionScope.DummyScreen(
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route1,
 ) {
 }
 
@@ -27,14 +28,15 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import DummyRoute
 import io.github.reactivecircus.routebinding.runtime.RouteBinding
 
-@RouteBinding(DummyRoute::class)
+data object Route2 : NavKey
+
+@RouteBinding(Route2::class)
 @Composable
 internal fun SharedTransitionScope.DummyScreen(
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route2,
 ) {
 }
 

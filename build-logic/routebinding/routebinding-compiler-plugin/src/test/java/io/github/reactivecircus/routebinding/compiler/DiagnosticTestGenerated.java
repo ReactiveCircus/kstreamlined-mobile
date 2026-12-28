@@ -25,9 +25,21 @@ public class DiagnosticTestGenerated extends AbstractDiagnosticTest {
   }
 
   @Test
+  @TestMetadata("DuplicateBindingFunctionName.kt")
+  public void testDuplicateBindingFunctionName() {
+    run("DuplicateBindingFunctionName.kt");
+  }
+
+  @Test
   @TestMetadata("DuplicateParameterType.kt")
   public void testDuplicateParameterType() {
     run("DuplicateParameterType.kt");
+  }
+
+  @Test
+  @TestMetadata("DuplicateRouteBinding.kt")
+  public void testDuplicateRouteBinding() {
+    run("DuplicateRouteBinding.kt");
   }
 
   @Test
@@ -52,6 +64,18 @@ public class DiagnosticTestGenerated extends AbstractDiagnosticTest {
   @TestMetadata("PrivateFunction.kt")
   public void testPrivateFunction() {
     run("PrivateFunction.kt");
+  }
+
+  @Test
+  @TestMetadata("PrivateMetadataProvider.kt")
+  public void testPrivateMetadataProvider() {
+    run("PrivateMetadataProvider.kt");
+  }
+
+  @Test
+  @TestMetadata("PrivateRoute.kt")
+  public void testPrivateRoute() {
+    run("PrivateRoute.kt");
   }
 
   @Test

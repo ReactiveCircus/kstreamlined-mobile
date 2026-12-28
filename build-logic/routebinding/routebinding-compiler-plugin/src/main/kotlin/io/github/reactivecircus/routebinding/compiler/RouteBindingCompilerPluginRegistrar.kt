@@ -5,9 +5,12 @@ import io.github.reactivecircus.routebinding.compiler.ir.RouteBindingIrGeneratio
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
+import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.CommonConfigurationKeys
 import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.config.JVMConfigurationKeys
 import org.jetbrains.kotlin.config.MessageCollectorAccess
+import org.jetbrains.kotlin.config.languageVersionSettings
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrarAdapter
 
 public class RouteBindingCompilerPluginRegistrar : CompilerPluginRegistrar() {
@@ -21,10 +24,14 @@ public class RouteBindingCompilerPluginRegistrar : CompilerPluginRegistrar() {
 
         FirExtensionRegistrarAdapter.registerExtension(RouteBindingFirExtensionRegistrar)
 
-        IrGenerationExtension.registerExtension(
-            extension = RouteBindingIrGenerationExtension(
-                messageCollector = messageCollector,
-            ),
-        )
+        val isHeaderMode = configuration.languageVersionSettings.getFlag(AnalysisFlags.headerMode) ||
+            configuration.getBoolean(JVMConfigurationKeys.SKIP_BODIES)
+        if (!isHeaderMode) {
+            IrGenerationExtension.registerExtension(
+                extension = RouteBindingIrGenerationExtension(
+                    messageCollector = messageCollector,
+                ),
+            )
+        }
     }
 }
