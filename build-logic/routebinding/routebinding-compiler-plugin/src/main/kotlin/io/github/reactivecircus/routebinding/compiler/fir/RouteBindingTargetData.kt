@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.name.StandardClassIds
 
 internal class RouteBindingTargetData(
     val sourceFunctionSymbol: FirNamedFunctionSymbol,
@@ -19,10 +20,16 @@ internal class RouteBindingTargetData(
     object Attribute : FirDeclarationDataKey()
 
     fun resolveRouteClassId(): ClassId? =
-        findRouteBindingAnnotation()?.getKClassArgument(routeArgName)?.classId
+        findRouteBindingAnnotation()
+            ?.getKClassArgument(routeArgName)
+            ?.classId
+            ?.takeIf { it != StandardClassIds.Nothing }
 
     fun resolveMetadataProviderClassId(): ClassId? =
-        findRouteBindingAnnotation()?.getKClassArgument(metadataProviderArgName)?.classId
+        findRouteBindingAnnotation()
+            ?.getKClassArgument(metadataProviderArgName)
+            ?.classId
+            ?.takeIf { it != StandardClassIds.Nothing }
 
     private fun findRouteBindingAnnotation() =
         sourceFunctionSymbol.resolvedAnnotationsWithArguments.firstOrNull {

@@ -1,0 +1,2 @@
+/file1.kt:13:14: error: Multiple `@RouteBinding` functions named `SameNameScreen` in the same package. Each `@RouteBinding` function in a package must have a unique name.
+/file2.kt:28:14: error: Multiple `@RouteBinding` functions named `SameNameScreen` in the same package. Each `@RouteBinding` function in a package must have a unique name.

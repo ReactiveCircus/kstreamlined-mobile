@@ -25,7 +25,11 @@ internal object RouteBindingDiagnostics : KtDiagnosticsContainer() {
     val UNSUPPORTED_CONTEXT_PARAMETER_TYPE by error3<String, String, String>(DEFAULT)
     val DUPLICATE_PARAMETER_TYPE by error2<String, String>(DEFAULT)
     val ROUTE_PARAMETER_TYPE_MISMATCH by error3<String, String, String>(DEFAULT)
+    val ROUTE_CANNOT_BE_PRIVATE by error1<String>(DEFAULT)
+    val DUPLICATE_ROUTE_BINDING by error1<String>(DEFAULT)
+    val DUPLICATE_BINDING_FUNCTION_NAME by error1<String>(NAME_IDENTIFIER)
     val METADATA_PROVIDER_MUST_BE_OBJECT by error1<String>(DEFAULT)
+    val METADATA_PROVIDER_CANNOT_BE_PRIVATE by error1<String>(DEFAULT)
 
     override fun getRendererFactory(): BaseDiagnosticRendererFactory {
         return RouteBindingRendererFactory
@@ -94,9 +98,33 @@ private object RouteBindingRendererFactory : BaseDiagnosticRendererFactory() {
             CommonRenderers.STRING,
         )
         it.put(
+            RouteBindingDiagnostics.ROUTE_CANNOT_BE_PRIVATE,
+            "`{0}` cannot be private." +
+                " `@RouteBinding` route must be accessible from the generated `NavEntryInstaller`.",
+            CommonRenderers.STRING,
+        )
+        it.put(
+            RouteBindingDiagnostics.DUPLICATE_ROUTE_BINDING,
+            "Multiple `@RouteBinding` functions bind the same route `{0}`." +
+                " Each route must be bound at most once.",
+            CommonRenderers.STRING,
+        )
+        it.put(
+            RouteBindingDiagnostics.DUPLICATE_BINDING_FUNCTION_NAME,
+            "Multiple `@RouteBinding` functions named `{0}` in the same package." +
+                " Each `@RouteBinding` function in a package must have a unique name.",
+            CommonRenderers.STRING,
+        )
+        it.put(
             RouteBindingDiagnostics.METADATA_PROVIDER_MUST_BE_OBJECT,
             "`{0}` is not an object declaration." +
                 " `metadataProvider` must be an `object` implementing `RouteMetadataProvider'`.",
+            CommonRenderers.STRING,
+        )
+        it.put(
+            RouteBindingDiagnostics.METADATA_PROVIDER_CANNOT_BE_PRIVATE,
+            "`{0}` cannot be private." +
+                " `metadataProvider` must be accessible from the generated `NavEntryInstaller`.",
             CommonRenderers.STRING,
         )
     }

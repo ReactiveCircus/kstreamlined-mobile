@@ -1,0 +1,1 @@
+/PrivateRoute.kt:7:15: error: `PrivateRoute` cannot be private. `@RouteBinding` route must be accessible from the generated `NavEntryInstaller`.

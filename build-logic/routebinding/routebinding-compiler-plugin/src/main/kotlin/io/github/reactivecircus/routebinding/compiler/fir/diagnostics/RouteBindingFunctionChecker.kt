@@ -1,6 +1,7 @@
 package io.github.reactivecircus.routebinding.compiler.fir.diagnostics
 
 import io.github.reactivecircus.routebinding.compiler.ClassIds
+import io.github.reactivecircus.routebinding.compiler.fir.routeBindingSessionComponent
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Visibilities
@@ -40,12 +41,23 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
 
         val functionName = declaration.nameOrSpecialName.asString()
 
-        if (declaration.getContainingClass() != null) {
+        val isTopLevel = declaration.getContainingClass() == null
+        if (!isTopLevel) {
             reporter.reportOn(
                 declaration.source,
                 RouteBindingDiagnostics.FUNCTION_MUST_BE_TOP_LEVEL,
                 functionName,
             )
+        } else {
+            val sameNameFunctions = session.routeBindingSessionComponent
+                .topLevelFunctionsByCallableId[declaration.symbol.callableId]
+            if ((sameNameFunctions?.size ?: 0) > 1) {
+                reporter.reportOn(
+                    declaration.source,
+                    RouteBindingDiagnostics.DUPLICATE_BINDING_FUNCTION_NAME,
+                    functionName,
+                )
+            }
         }
 
         if (!declaration.hasAnnotation(ClassIds.Compose.Composable, session)) {
@@ -73,8 +85,36 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
             )
         }
 
+        checkRoute(declaration, annotation)
         checkParameterTypes(declaration, annotation, functionName)
         checkMetadataProvider(declaration, annotation)
+    }
+
+    context(context: CheckerContext, reporter: DiagnosticReporter)
+    private fun checkRoute(declaration: FirNamedFunction, annotation: FirAnnotation) {
+        val session = context.session
+        val routeType = annotation.getKClassArgument(routeArgName) ?: return
+        val routeClassId = routeType.classId ?: return
+        val argumentSource = annotation.findArgumentByName(routeArgName)?.source ?: declaration.source
+
+        val routeClassSymbol = session.symbolProvider.getClassLikeSymbolByClassId(routeClassId)
+            as? FirRegularClassSymbol
+        if (routeClassSymbol != null && routeClassSymbol.effectiveVisibility.privateApi) {
+            reporter.reportOn(
+                argumentSource,
+                RouteBindingDiagnostics.ROUTE_CANNOT_BE_PRIVATE,
+                routeClassId.shortClassName.asString(),
+            )
+        }
+
+        val bindingsForRoute = session.routeBindingSessionComponent.functionsByRouteClassId[routeClassId]
+        if ((bindingsForRoute?.size ?: 0) > 1) {
+            reporter.reportOn(
+                argumentSource,
+                RouteBindingDiagnostics.DUPLICATE_ROUTE_BINDING,
+                routeClassId.shortClassName.asString(),
+            )
+        }
     }
 
     context(context: CheckerContext, reporter: DiagnosticReporter)
@@ -207,11 +247,18 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
 
         val classSymbol = session.symbolProvider.getClassLikeSymbolByClassId(metadataProviderClassId)
             as? FirRegularClassSymbol ?: return
+        val argumentSource = annotation.findArgumentByName(metadataProviderArgName)?.source ?: declaration.source
         if (classSymbol.classKind != ClassKind.OBJECT) {
-            val argumentSource = annotation.findArgumentByName(metadataProviderArgName)?.source
             reporter.reportOn(
-                argumentSource ?: declaration.source,
+                argumentSource,
                 RouteBindingDiagnostics.METADATA_PROVIDER_MUST_BE_OBJECT,
+                metadataProviderClassId.shortClassName.asString(),
+            )
+        }
+        if (classSymbol.effectiveVisibility.privateApi) {
+            reporter.reportOn(
+                argumentSource,
+                RouteBindingDiagnostics.METADATA_PROVIDER_CANNOT_BE_PRIVATE,
                 metadataProviderClassId.shortClassName.asString(),
             )
         }

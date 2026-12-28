@@ -1,3 +1,5 @@
-/NonObjectMetadataProvider.kt:10:53: error: `ClassMetadataProvider` is not an object declaration. `metadataProvider` must be an `object` implementing `RouteMetadataProvider`.
+/NonObjectMetadataProvider.kt:14:49: error: `ClassMetadataProvider` is not an object declaration. `metadataProvider` must be an `object` implementing `RouteMetadataProvider`.
 
-/NonObjectMetadataProvider.kt:15:53: error: `RouteMetadataProvider` is not an object declaration. `metadataProvider` must be an `object` implementing `RouteMetadataProvider`.
+/NonObjectMetadataProvider.kt:19:49: error: `RouteMetadataProvider` is not an object declaration. `metadataProvider` must be an `object` implementing `RouteMetadataProvider`.
+
+/NonObjectMetadataProvider.kt:24:49: error: `Nothing` is not an object declaration. `metadataProvider` must be an `object` implementing `RouteMetadataProvider`.

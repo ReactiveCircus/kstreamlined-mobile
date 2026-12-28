@@ -11,23 +11,36 @@ import io.github.reactivecircus.routebinding.runtime.NavEntryInstaller
 import io.github.reactivecircus.routebinding.runtime.RouteBinding
 import kotlin.test.assertEquals
 
+@Target(AnnotationTarget.TYPE)
+annotation class TypeTag
+
+data object Route1 : NavKey
+data object Route2 : NavKey
+data object Route3 : NavKey
+data object Route4 : NavKey
+data object Route5 : NavKey
+data object Route6 : NavKey
+data object Route7 : NavKey
+data object Route8 : NavKey
+data object Route9 : NavKey
+
 // standard
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route1::class)
 @Composable
 internal fun SharedTransitionScope.Screen1(
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route1,
 ) {
 }
 
 // no receiver or params
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route2::class)
 @Composable
 internal fun Screen2() {
 }
 
 // backstack only
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route3::class)
 @Composable
 internal fun Screen3(
     backStack: NavBackStack<NavKey>,
@@ -35,47 +48,56 @@ internal fun Screen3(
 }
 
 // route only
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route4::class)
 @Composable
 internal fun Screen4(
-    route: DummyRoute,
+    route: Route4,
 ) {
 }
 
 // SharedTransitionScope as value param
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route5::class)
 @Composable
 internal fun Screen5(
     sharedTransitionScope: SharedTransitionScope,
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route5,
 ) {
 }
 
 // SharedTransitionScope as context parameter
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route6::class)
 @Composable
 context(sharedTransitionScope: SharedTransitionScope)
 internal fun Screen6(
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route6,
 ) {
 }
 
 // all params as context parameters
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route7::class)
 @Composable
-context(sharedTransitionScope: SharedTransitionScope, backStack: NavBackStack<NavKey>, route: DummyRoute)
+context(sharedTransitionScope: SharedTransitionScope, backStack: NavBackStack<NavKey>, route: Route7)
 internal fun Screen7() {
 }
 
 // param with default value
-@RouteBinding(DummyRoute::class)
+@RouteBinding(Route8::class)
 @Composable
 internal fun SharedTransitionScope.Screen8(
     backStack: NavBackStack<NavKey>,
-    route: DummyRoute,
+    route: Route8,
     title: String = "Title",
+) {
+}
+
+// type-annotated parameters
+@RouteBinding(Route9::class)
+@Composable
+internal fun (@TypeTag SharedTransitionScope).Screen9(
+    backStack: @TypeTag NavBackStack<NavKey>,
+    route: @TypeTag Route9,
 ) {
 }
 
@@ -96,6 +118,7 @@ fun box(): String {
             "Screen6_NavEntryInstaller",
             "Screen7_NavEntryInstaller",
             "Screen8_NavEntryInstaller",
+            "Screen9_NavEntryInstaller",
         ),
         graph.installers.mapNotNull { it::class.qualifiedName }.sorted(),
     )

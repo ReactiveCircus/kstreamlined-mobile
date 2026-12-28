@@ -36,6 +36,7 @@ import org.jetbrains.kotlin.ir.util.constructors
 import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.functions
 import org.jetbrains.kotlin.ir.util.hasDefaultValue
+import org.jetbrains.kotlin.ir.util.isObject
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.types.Variance
@@ -88,8 +89,8 @@ internal class RouteBindingClassTransformer(
         val entryFunction = nav3Symbols.entryFunction
 
         val metadataProviderClass = targetData.resolveMetadataProviderClassId()?.let { metadataProviderClassId ->
-            finder.findClass(metadataProviderClassId)?.owner
-                ?: error("Could not find metadataProvider class <$metadataProviderClassId> for ${sourceFunction.name}")
+            finder.findClass(metadataProviderClassId)?.owner?.takeIf { it.isObject }
+                ?: error("Could not find metadataProvider object <$metadataProviderClassId> for ${sourceFunction.name}")
         }
         val hasMetadataProvider = metadataProviderClass != null
 
@@ -128,11 +129,14 @@ internal class RouteBindingClassTransformer(
                     +irCall(sourceFunction.symbol).apply {
                         sourceFunction.parameters.forEachIndexed { index, parameter ->
                             if (parameter.hasDefaultValue()) return@forEachIndexed
-                            if (parameter.type == routeType) {
+                            val parameterClassId = parameter.type.getClass()?.classId
+                            if (parameterClassId == routeClassId) {
                                 arguments[index] = irGet(itParam)
                             } else {
                                 arguments[index] = irGet(
-                                    installFunction.parameters.single { it.type == parameter.type },
+                                    installFunction.parameters.single {
+                                        it.type.getClass()?.classId == parameterClassId
+                                    },
                                 )
                             }
                         }

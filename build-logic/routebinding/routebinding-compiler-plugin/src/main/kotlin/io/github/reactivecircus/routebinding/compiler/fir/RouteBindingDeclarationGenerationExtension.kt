@@ -19,8 +19,6 @@ import org.jetbrains.kotlin.fir.expressions.builder.buildResolvedQualifier
 import org.jetbrains.kotlin.fir.extensions.ExperimentalTopLevelDeclarationsGenerationApi
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
-import org.jetbrains.kotlin.fir.extensions.predicate.LookupPredicate
-import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.plugin.createConstructor
 import org.jetbrains.kotlin.fir.plugin.createMemberFunction
 import org.jetbrains.kotlin.fir.plugin.createTopLevelClass
@@ -44,22 +42,12 @@ import org.jetbrains.kotlin.types.ConstantValueKind
 internal class RouteBindingDeclarationGenerationExtension(
     session: FirSession,
 ) : MetroFirDeclarationGenerationExtension(session), FirContributionHintProvider {
-    private val hasRouteBindingAnnotation = LookupPredicate.BuilderContext.annotated(
-        ClassIds.RouteBinding.Annotation.asSingleFqName(),
-    )
-
-    private val sourceFunctionsByInstallerClassId: Map<ClassId, FirNamedFunctionSymbol> by lazy {
-        session.predicateBasedProvider
-            .getSymbolsByPredicate(hasRouteBindingAnnotation)
-            .filterIsInstance<FirNamedFunctionSymbol>()
-            .associateBy { generateNavEntryInstallerClassId(it) }
-    }
+    private val sourceFunctionsByInstallerClassId: Map<ClassId, FirNamedFunctionSymbol>
+        get() = session.routeBindingSessionComponent.validTopLevelFunctionsByInstallerClassId
 
     private val installFunctionName = Name.identifier("install")
 
-    override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(hasRouteBindingAnnotation)
-    }
+    override fun FirDeclarationPredicateRegistrar.registerPredicates() = Unit
 
     override fun getContributionHints(): List<ContributionHint> {
         return sourceFunctionsByInstallerClassId.keys.map { classId ->
@@ -85,7 +73,13 @@ internal class RouteBindingDeclarationGenerationExtension(
             superType(navEntryInstallerSymbol.defaultType().toFirResolvedTypeRef().coneType)
         }.apply {
             routeBindingTargetData = RouteBindingTargetData(sourceFunctionSymbol = sourceFunction)
-            replaceAnnotations(annotations + buildDeprecatedHiddenAnnotation() + buildContributesIntoSetAnnotation())
+            replaceAnnotations(
+                buildList {
+                    addAll(this@apply.annotations)
+                    add(this@RouteBindingDeclarationGenerationExtension.buildDeprecatedHiddenAnnotation())
+                    add(this@RouteBindingDeclarationGenerationExtension.buildContributesIntoSetAnnotation())
+                },
+            )
             replaceDeprecationsProvider(getDeprecationsProvider(session))
         }.symbol
     }

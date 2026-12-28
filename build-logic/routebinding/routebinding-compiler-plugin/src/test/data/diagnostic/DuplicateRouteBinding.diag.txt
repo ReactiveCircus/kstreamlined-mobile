@@ -1,0 +1,2 @@
+/file1.kt:9:15: error: Multiple `@RouteBinding` functions bind the same route `DummyRoute`. Each route must be bound at most once.
+/file2.kt:22:15: error: Multiple `@RouteBinding` functions bind the same route `DummyRoute`. Each route must be bound at most once.
