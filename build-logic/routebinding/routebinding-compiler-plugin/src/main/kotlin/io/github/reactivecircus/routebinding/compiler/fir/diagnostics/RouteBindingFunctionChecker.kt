@@ -19,6 +19,7 @@ import org.jetbrains.kotlin.fir.declarations.getKClassArgument
 import org.jetbrains.kotlin.fir.declarations.hasAnnotation
 import org.jetbrains.kotlin.fir.declarations.utils.effectiveVisibility
 import org.jetbrains.kotlin.fir.declarations.utils.nameOrSpecialName
+import org.jetbrains.kotlin.fir.expressions.FirAnnotation
 import org.jetbrains.kotlin.fir.resolve.getContainingClass
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
@@ -29,11 +30,13 @@ import org.jetbrains.kotlin.fir.types.constructClassLikeType
 import org.jetbrains.kotlin.fir.types.isSubtypeOf
 import org.jetbrains.kotlin.fir.types.renderReadable
 import org.jetbrains.kotlin.name.Name
+import java.util.EnumSet
 
 internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirNamedFunction) {
-        if (!declaration.hasAnnotation(ClassIds.RouteBinding.Annotation, context.session)) return
+        val session = context.session
+        val annotation = declaration.getAnnotationByClassId(ClassIds.RouteBinding.Annotation, session) ?: return
 
         val functionName = declaration.nameOrSpecialName.asString()
 
@@ -45,7 +48,7 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
             )
         }
 
-        if (!declaration.hasAnnotation(ClassIds.Compose.Composable, context.session)) {
+        if (!declaration.hasAnnotation(ClassIds.Compose.Composable, session)) {
             reporter.reportOn(
                 declaration.source,
                 RouteBindingDiagnostics.FUNCTION_MUST_BE_COMPOSABLE,
@@ -70,18 +73,19 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
             )
         }
 
-        checkParameterTypes(declaration, functionName)
-        checkMetadataProvider(declaration)
+        checkParameterTypes(declaration, annotation, functionName)
+        checkMetadataProvider(declaration, annotation)
     }
 
     context(context: CheckerContext, reporter: DiagnosticReporter)
-    private fun checkParameterTypes(declaration: FirFunction, functionName: String) {
+    private fun checkParameterTypes(
+        declaration: FirFunction,
+        annotation: FirAnnotation,
+        functionName: String,
+    ) {
         val session = context.session
-        val seenParamTypes = mutableMapOf<SupportedParamType, Boolean>()
-
-        val annotationRouteType = declaration
-            .getAnnotationByClassId(ClassIds.RouteBinding.Annotation, session)
-            ?.getKClassArgument(routeArgName)
+        val seenParamTypes = EnumSet.noneOf(SupportedParamType::class.java)
+        val annotationRouteType = annotation.getKClassArgument(routeArgName)
 
         val receiverParam = declaration.receiverParameter
         if (receiverParam != null) {
@@ -95,7 +99,7 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
                     receiverType.renderReadable(),
                 )
             } else {
-                seenParamTypes[supportedType] = true
+                seenParamTypes.add(supportedType)
                 if (supportedType == SupportedParamType.NavKeySubtype) {
                     checkRouteTypeMismatch(receiverParam.source, receiverType, annotationRouteType, functionName)
                 }
@@ -116,34 +120,30 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
         param: FirValueParameter,
         functionName: String,
         session: FirSession,
-        seenParamTypes: MutableMap<SupportedParamType, Boolean>,
+        seenParamTypes: EnumSet<SupportedParamType>,
         annotationRouteType: ConeKotlinType?,
     ) {
         val paramType = param.returnTypeRef.coneType
-        val paramName = param.name.asString()
-        if (paramType.toSupportedParamTypeOrNull(session) == null) {
+        val supportedType = paramType.toSupportedParamTypeOrNull(session)
+        if (supportedType == null) {
             reporter.reportOn(
                 param.source,
                 RouteBindingDiagnostics.UNSUPPORTED_CONTEXT_PARAMETER_TYPE,
                 functionName,
-                paramName,
+                param.name.asString(),
                 paramType.renderReadable(),
             )
             return
         }
-        val supportedType = paramType.toSupportedParamTypeOrNull(session) ?: return
-        if (seenParamTypes.containsKey(supportedType)) {
+        if (!seenParamTypes.add(supportedType)) {
             reporter.reportOn(
                 param.source,
                 RouteBindingDiagnostics.DUPLICATE_PARAMETER_TYPE,
                 functionName,
                 supportedType.displayName,
             )
-        } else {
-            seenParamTypes[supportedType] = true
-            if (supportedType == SupportedParamType.NavKeySubtype) {
-                checkRouteTypeMismatch(param.source, paramType, annotationRouteType, functionName)
-            }
+        } else if (supportedType == SupportedParamType.NavKeySubtype) {
+            checkRouteTypeMismatch(param.source, paramType, annotationRouteType, functionName)
         }
     }
 
@@ -152,35 +152,31 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
         param: FirValueParameter,
         functionName: String,
         session: FirSession,
-        seenParamTypes: MutableMap<SupportedParamType, Boolean>,
+        seenParamTypes: EnumSet<SupportedParamType>,
         annotationRouteType: ConeKotlinType?,
     ) {
         if (param.defaultValue != null) return
         val paramType = param.returnTypeRef.coneType
-        val paramName = param.name.asString()
-        if (paramType.toSupportedParamTypeOrNull(session) == null) {
+        val supportedType = paramType.toSupportedParamTypeOrNull(session)
+        if (supportedType == null) {
             reporter.reportOn(
                 param.source,
                 RouteBindingDiagnostics.UNSUPPORTED_VALUE_PARAMETER_TYPE,
                 functionName,
-                paramName,
+                param.name.asString(),
                 paramType.renderReadable(),
             )
             return
         }
-        val supportedType = paramType.toSupportedParamTypeOrNull(session) ?: return
-        if (seenParamTypes.containsKey(supportedType)) {
+        if (!seenParamTypes.add(supportedType)) {
             reporter.reportOn(
                 param.source,
                 RouteBindingDiagnostics.DUPLICATE_PARAMETER_TYPE,
                 functionName,
                 supportedType.displayName,
             )
-        } else {
-            seenParamTypes[supportedType] = true
-            if (supportedType == SupportedParamType.NavKeySubtype) {
-                checkRouteTypeMismatch(param.source, paramType, annotationRouteType, functionName)
-            }
+        } else if (supportedType == SupportedParamType.NavKeySubtype) {
+            checkRouteTypeMismatch(param.source, paramType, annotationRouteType, functionName)
         }
     }
 
@@ -204,9 +200,8 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
     }
 
     context(context: CheckerContext, reporter: DiagnosticReporter)
-    private fun checkMetadataProvider(declaration: FirNamedFunction) {
+    private fun checkMetadataProvider(declaration: FirNamedFunction, annotation: FirAnnotation) {
         val session = context.session
-        val annotation = declaration.getAnnotationByClassId(ClassIds.RouteBinding.Annotation, session) ?: return
         val metadataProviderType = annotation.getKClassArgument(metadataProviderArgName) ?: return
         val metadataProviderClassId = metadataProviderType.classId ?: return
 
@@ -225,6 +220,7 @@ internal object RouteBindingFunctionChecker : FirNamedFunctionChecker(MppChecker
 
 private val routeArgName = Name.identifier("route")
 private val metadataProviderArgName = Name.identifier("metadataProvider")
+private val navKeyType = ClassIds.Nav3.NavKey.constructClassLikeType()
 
 private enum class SupportedParamType(val displayName: String) {
     SharedTransitionScope("SharedTransitionScope"),
@@ -236,7 +232,6 @@ private fun ConeKotlinType.toSupportedParamTypeOrNull(session: FirSession): Supp
     val classId = this.classId ?: return null
     if (classId == ClassIds.Compose.SharedTransitionScope) return SupportedParamType.SharedTransitionScope
     if (classId == ClassIds.Nav3.NavBackStack) return SupportedParamType.NavBackStack
-    val navKeyType = ClassIds.Nav3.NavKey.constructClassLikeType()
     if (this.isSubtypeOf(navKeyType, session)) return SupportedParamType.NavKeySubtype
     return null
 }

@@ -12,12 +12,18 @@ internal class RouteBindingIrGenerationExtension(
     private val messageCollector: MessageCollector,
 ) : IrGenerationExtension {
     override fun generate(moduleFragment: IrModuleFragment, pluginContext: IrPluginContext) {
-        val hasNavEntryInstallers = moduleFragment.files.any { file ->
-            file.declarations.any {
-                it is IrClass && it.origin == RouteBindingOrigins.NavEntryInstallerClassDeclaration
+        val navEntryInstallerClasses = buildList {
+            for (file in moduleFragment.files) {
+                for (declaration in file.declarations) {
+                    if (declaration is IrClass &&
+                        declaration.origin == RouteBindingOrigins.NavEntryInstallerClassDeclaration
+                    ) {
+                        add(declaration)
+                    }
+                }
             }
         }
-        if (!hasNavEntryInstallers) return
+        if (navEntryInstallerClasses.isEmpty()) return
 
         val nav3Symbols = Nav3Symbols.create(
             pluginContext,
@@ -26,12 +32,12 @@ internal class RouteBindingIrGenerationExtension(
         )
         if (nav3Symbols == null) return
 
-        moduleFragment.transform(
-            RouteBindingClassTransformer(
-                pluginContext,
-                nav3Symbols,
-            ),
-            null,
+        val transformer = RouteBindingClassTransformer(
+            pluginContext = pluginContext,
+            nav3Symbols = nav3Symbols,
         )
+        for (irClass in navEntryInstallerClasses) {
+            transformer.transform(irClass)
+        }
     }
 }

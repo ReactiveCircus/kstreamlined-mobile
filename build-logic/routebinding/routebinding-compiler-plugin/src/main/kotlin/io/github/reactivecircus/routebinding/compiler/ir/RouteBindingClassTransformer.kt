@@ -4,12 +4,10 @@ import io.github.reactivecircus.routebinding.compiler.ClassIds
 import io.github.reactivecircus.routebinding.compiler.fir.RouteBindingTargetData
 import io.github.reactivecircus.routebinding.compiler.fir.routeBindingTargetData
 import io.github.reactivecircus.routebinding.compiler.ir.symbols.Nav3Symbols
-import org.jetbrains.kotlin.backend.common.IrElementTransformerVoidWithContext
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.fir.backend.FirMetadataSource
-import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.builders.IrBlockBodyBuilder
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
@@ -45,17 +43,10 @@ import org.jetbrains.kotlin.types.Variance
 internal class RouteBindingClassTransformer(
     private val pluginContext: IrPluginContext,
     private val nav3Symbols: Nav3Symbols,
-) : IrElementTransformerVoidWithContext() {
-    override fun visitClassNew(declaration: IrClass): IrStatement {
-        if (declaration.origin == RouteBindingOrigins.NavEntryInstallerClassDeclaration) {
-            val targetData = declaration.routeBindingTargetData
-                ?: error("Missing RouteBindingTargetData on ${declaration.classIdOrFail}")
-            transformNavEntryInstallerClass(irClass = declaration, targetData = targetData)
-        }
-        return super.visitClassNew(declaration)
-    }
-
-    private fun transformNavEntryInstallerClass(irClass: IrClass, targetData: RouteBindingTargetData) {
+) {
+    fun transform(irClass: IrClass) {
+        val targetData = irClass.routeBindingTargetData
+            ?: error("Missing RouteBindingTargetData on ${irClass.classIdOrFail}")
         val sourceFunctionSymbol = targetData.sourceFunctionSymbol
         val sourceFunction = pluginContext.finderForSource(irClass.file)
             .findFunctions(sourceFunctionSymbol.callableId)
