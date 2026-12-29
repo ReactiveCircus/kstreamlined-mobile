@@ -174,6 +174,10 @@ develocity {
 }
 
 android {
+    // TODO remove once https://issuetracker.google.com/issues/601236899 is fixed.
+    r8 {
+        version = "9.7.0-alpha02"
+    }
     execution {
         profiles {
             create("local") {
